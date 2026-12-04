@@ -58,6 +58,15 @@ test("Escape skips the entrance", async ({ page }) => {
   await expect(entrance).toBeHidden();
 });
 
+test("story lists three nights in order and leads to the star map", async ({ page }) => {
+  await page.goto("story/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ものがたり");
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText(["ドームの下の少女", "足りない星", "手のひらの星"]);
+  await expect(page.getByRole("navigation", { name: "サイト内メニュー" }).getByRole("link", { name: /ものがたり/ })).toHaveAttribute("aria-current", "page");
+  await page.getByRole("link", { name: "七つの場所を星図で見る" }).click();
+  await expect(page).toHaveURL(/\/starmap\/$/);
+});
+
 for (const [id, name] of profiles) {
   test(`${name} can be opened directly and has a loaded portrait`, async ({ page }) => {
     const response = await page.goto(`characters/${id}/`);
