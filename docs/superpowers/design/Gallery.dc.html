@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ギャラリー | 星降る森の七夜</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho+B1:wght@700;800&amp;display=swap">
+<style>
+/* GALLERY：絞り込み → サムネイル → 星明かりのライトボックス */
+body{margin:0;background:#0d1630;color:#f2eee0;font-family:"Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#f2eee0}a:hover{color:#e8c872}
+.min{font-family:"Shippori Mincho B1","Noto Serif JP",serif}
+.ph{background-color:#16213f;background-image:repeating-linear-gradient(135deg,rgba(232,200,114,.07) 0 1px,transparent 1px 12px)}
+a:focus-visible,button:focus-visible{outline:2px solid #e8c872;outline-offset:3px}
+button{font-family:inherit;cursor:pointer}
+.thumb{transition:transform .25s ease}
+.thumb:hover{transform:translateY(-4px)}
+.thumb:hover .ph{background-color:#1b2850;box-shadow:0 0 22px -6px rgba(232,200,114,.6)}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+@keyframes imgIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.lb{animation:lbIn .3s ease both}
+.lb-img{animation:imgIn .4s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="min-width: 0; overflow-x: hidden">
+<dc-import name="Nav" current="gallery" hint-size="100%,90px"></dc-import>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding-block: 56px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <p style="margin: 0; font-size: 11px; letter-spacing: .4em; color: #e8c872">GALLERY</p>
+      <h1 class="min" style="margin: 0; font-size: clamp(38px, 5vw, 64px); font-weight: 800; letter-spacing: .2em">ギャラリー</h1>
+    </div>
+    <div role="group" aria-label="種類で絞り込む" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+        <button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #e8c872; background: {{ f.bg }}; color: {{ f.fg }}; font-size: 14px; font-weight: 700">{{ f.label }} <span style="font-size: 12px; font-weight: 400; opacity: .85">{{ f.count }}</span></button>
+      </sc-for>
+    </div>
+  </div>
+
+  <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 20px">
+    <sc-for list="{{ shown }}" as="it" hint-placeholder-count="12">
+      <li>
+        <button type="button" class="thumb" onClick="{{ it.open }}" aria-label="{{ it.title }}を拡大" style="width: 100%; padding: 0; border: 0; background: transparent; color: #f2eee0; display: flex; flex-direction: column; gap: 8px; text-align: left">
+          <span class="ph" style="width: 100%; aspect-ratio: 3 / 2; border: 1px dashed rgba(232,200,114,.6); box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: center">
+            <span style="font-size: 12px; color: #e8c872; padding: 8px; text-align: center">{{ it.file }}</span>
+          </span>
+          <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px">
+            <span class="min" style="font-weight: 700; letter-spacing: .04em">{{ it.title }}</span>
+            <span style="color: #a9b3c8; font-size: 11px; letter-spacing: .1em">{{ it.kindLabel }}</span>
+          </span>
+        </button>
+      </li>
+    </sc-for>
+  </ul>
+</section>
+
+<dc-import name="Footer" hint-size="100%,300px"></dc-import>
+
+<sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="lb" role="dialog" aria-modal="true" aria-label="{{ cur.title }}" style="position: fixed; inset: 0; z-index: 50; background: rgba(5,10,22,.95); color: #f2eee0; display: flex; flex-direction: column; padding-block: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+      <span class="min" style="font-size: 15px; letter-spacing: .1em; color: #e8c872; font-variant-numeric: tabular-nums">No. {{ counter }}</span>
+      <button type="button" onClick="{{ close }}" aria-label="閉じる" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(242,238,224,.5); background: transparent; color: #f2eee0; display: inline-flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 12px">
+      <button type="button" onClick="{{ prev }}" aria-label="前の画像" style="flex: 0 0 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(242,238,224,.5); background: transparent; color: #f2eee0; display: inline-flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </button>
+      <figure class="ph lb-img" style="margin: 0; flex: 1; max-width: min(1100px, 100%); max-height: 100%; aspect-ratio: {{ cur.ratio }}; border: 1px dashed rgba(232,200,114,.7); box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: center">
+        <figcaption style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px; text-align: center">
+          <span style="font-size: 16px; color: #e8c872">{{ cur.file }}</span>
+          <span style="font-size: 13px; color: #a9b3c8">{{ cur.desc }}</span>
+        </figcaption>
+      </figure>
+      <button type="button" onClick="{{ next }}" aria-label="次の画像" style="flex: 0 0 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(242,238,224,.5); background: transparent; color: #f2eee0; display: inline-flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+      </button>
+    </div>
+    <p class="min" style="margin: 0; text-align: center; font-size: 16px; font-weight: 700; letter-spacing: .1em">{{ cur.title }}</p>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all', open: -1 };
+  }
+  renderVals() {
+    var self = this;
+    var all = [
+      { kind: 'cg', title: 'ドームの下の少女', file: 'cg/cg-01.png', desc: '一夜目・星見館で振り返る雫', ratio: '3 / 2' },
+      { kind: 'cg', title: '足りない星', file: 'cg/cg-02.png', desc: '四夜目・月見の池で星を指すノア', ratio: '3 / 2' },
+      { kind: 'cg', title: '手のひらの星', file: 'cg/cg-03.png', desc: '六夜目・祠の前で光をすくう雫', ratio: '3 / 2' },
+      { kind: 'cg', title: '光の川', file: 'cg/cg-04.png', desc: '蛍の沢で蛍を包む光', ratio: '3 / 2' },
+      { kind: 'cg', title: '提灯の灯りを追って', file: 'cg/cg-05.png', desc: '鳥居の下で手招きする織歌', ratio: '3 / 2' },
+      { kind: 'cg', title: '霧の上の天の川', file: 'cg/cg-06.png', desc: '吊り橋で流れ星を見上げる4人', ratio: '3 / 2' },
+      { kind: 'kv', title: 'キービジュアル', file: 'key-visual.png', desc: '森の丘と星見館のドーム、浴衣の4人', ratio: '3 / 2' },
+      { kind: 'chara', title: '雫（浴衣）', file: 'chara/shizuku-yukata.png', desc: '立ち絵', ratio: '2 / 3' },
+      { kind: 'chara', title: '雫（私服）', file: 'chara/shizuku-casual.png', desc: '立ち絵', ratio: '2 / 3' },
+      { kind: 'chara', title: '織歌（浴衣）', file: 'chara/orika-yukata.png', desc: '立ち絵', ratio: '2 / 3' },
+      { kind: 'chara', title: '織歌（私服）', file: 'chara/orika-casual.png', desc: '立ち絵', ratio: '2 / 3' },
+      { kind: 'chara', title: 'ノア（浴衣）', file: 'chara/noa-yukata.png', desc: '立ち絵', ratio: '2 / 3' },
+      { kind: 'chara', title: 'ノア（私服）', file: 'chara/noa-casual.png', desc: '立ち絵', ratio: '2 / 3' },
+      { kind: 'chara', title: '光（浴衣）', file: 'chara/hikari-yukata.png', desc: '立ち絵', ratio: '2 / 3' },
+      { kind: 'chara', title: '光（私服）', file: 'chara/hikari-casual.png', desc: '立ち絵', ratio: '2 / 3' }
+    ];
+    var kindLabel = { cg: 'CG', kv: 'KEY VISUAL', chara: '立ち絵' };
+    var f = this.state.filter;
+    var list = all.filter(function (it) { return f === 'all' || it.kind === f; });
+    var n = list.length;
+    var open = this.state.open;
+    var defs = [['all', 'すべて'], ['cg', 'CG'], ['kv', 'キービジュアル'], ['chara', '立ち絵']];
+    return {
+      filters: defs.map(function (d) {
+        var on = f === d[0];
+        var c = d[0] === 'all' ? all.length : all.filter(function (it) { return it.kind === d[0]; }).length;
+        return { label: d[1], count: c, pressed: on ? 'true' : 'false', bg: on ? '#e8c872' : 'transparent', fg: on ? '#0d1630' : '#e8c872',
+          pick: function () { self.setState({ filter: d[0], open: -1 }); } };
+      }),
+      shown: list.map(function (it, i) {
+        return Object.assign({}, it, { kindLabel: kindLabel[it.kind], open: function () { self.setState({ open: i }); } });
+      }),
+      isOpen: open >= 0 && open < n,
+      cur: open >= 0 && open < n ? list[open] : list[0],
+      counter: (open + 1) + ' / ' + n,
+      close: function () { self.setState({ open: -1 }); },
+      prev: function () { self.setState({ open: (open + n - 1) % n }); },
+      next: function () { self.setState({ open: (open + 1) % n }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

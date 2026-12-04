@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ものがたり | 星降る森の七夜</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho+B1:wght@700;800&amp;display=swap">
+<style>
+/* STORY：ゆっくり回るドームの星空 → あらすじ → 夜の順の場面を星座の線でつなぐ */
+body{margin:0;background:#0d1630;color:#f2eee0;font-family:"Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#f2eee0}a:hover{color:#e8c872}
+.min{font-family:"Shippori Mincho B1","Noto Serif JP",serif}
+.hand{font-family:"Klee One",cursive}
+.ph{background-color:#16213f;background-image:repeating-linear-gradient(135deg,rgba(232,200,114,.07) 0 1px,transparent 1px 12px)}
+a:focus-visible{outline:2px solid #e8c872;outline-offset:3px}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+.sky{transform-origin:720px 420px;animation:spin 240s linear infinite}
+.tw{animation:twinkle 3.6s ease-in-out infinite}
+.scene{transition:transform .3s ease}
+.scene:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="min-width: 0; overflow-x: hidden">
+<dc-import name="Nav" current="story" hint-size="100%,90px"></dc-import>
+
+<!-- ドームの見出し -->
+<section style="position: relative; overflow: hidden; background: #0d1630">
+  <svg aria-hidden="true" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+    <path d="M120 420 A600 600 0 0 1 1320 420" fill="#101c3b" stroke="rgba(232,200,114,.3)" stroke-width="1.5"></path>
+    <g class="sky" fill="#f2eee0">
+      <circle class="tw" cx="420" cy="260" r="1.4"></circle><circle class="tw" style="animation-delay: -1s" cx="520" cy="160" r="1.1"></circle>
+      <circle class="tw" style="animation-delay: -2s" cx="640" cy="110" r="1.6"></circle><circle class="tw" style="animation-delay: -.6s" cx="780" cy="90" r="1.2"></circle>
+      <circle class="tw" style="animation-delay: -1.5s" cx="900" cy="150" r="1.4"></circle><circle class="tw" style="animation-delay: -2.4s" cx="1000" cy="240" r="1"></circle>
+      <circle class="tw" style="animation-delay: -.3s" cx="700" cy="220" r="1"></circle><circle class="tw" style="animation-delay: -1.8s" cx="860" cy="300" r="1.3"></circle>
+      <circle class="tw" style="animation-delay: -2.8s" cx="560" cy="320" r="1.2"></circle><circle class="tw" style="animation-delay: -1.2s" cx="330" cy="350" r="1"></circle>
+      <circle class="tw" style="animation-delay: -.9s" cx="1100" cy="340" r="1.1"></circle><circle class="tw" style="animation-delay: -2.1s" cx="760" cy="180" r="1"></circle>
+      <g fill="#e8c872"><circle cx="600" cy="200" r="3"></circle><circle cx="660" cy="170" r="2.4"></circle><circle cx="720" cy="186" r="3.4"></circle><circle cx="770" cy="160" r="2.6"></circle><circle cx="820" cy="196" r="3"></circle></g>
+      <path d="M600 200 L660 170 L720 186 L770 160 L820 196" fill="none" stroke="#e8c872" stroke-width="1" opacity=".6"></path>
+    </g>
+    <g transform="translate(720 412)">
+      <rect x="-5" y="-4" width="10" height="16" fill="#3a4466"></rect>
+      <ellipse cx="0" cy="-12" rx="20" ry="12" fill="#4a5578" stroke="#e8c872" stroke-width="1"></ellipse>
+    </g>
+  </svg>
+  <div style="position: relative; max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding-block: 88px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+    <p style="margin: 0; font-size: 11px; letter-spacing: .4em; color: #e8c872">STORY</p>
+    <h1 class="min" style="margin: 0; font-size: clamp(38px, 5vw, 64px); font-weight: 800; letter-spacing: .2em">ものがたり</h1>
+  </div>
+</section>
+
+<!-- あらすじ -->
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding-block: 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; gap: 32px 72px">
+  <h2 class="min" style="margin: 0; flex: 1 1 300px; font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; line-height: 1.7; letter-spacing: .08em; text-wrap: balance">祭りの七夜だけ、<br>森の奥の道が開く。</h2>
+  <div style="flex: 1.6 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px; font-size: 16px; line-height: 2.1; max-width: 38em">
+    <p style="margin: 0">夏休み、ぼくは山奥の灯森村にある祖母の家へ、一人で泊まりに来た。村の裏には「夜に入ってはいけない」と言われる森がある。夏祭りの七日間の夜だけ、その奥へ続く鳥居の道が開き、迷い込んだ者は帰ってこない――そんな古い言い伝えとともに。</p>
+    <p style="margin: 0">祭りの一夜目。提灯の灯りを追って鳥居をくぐったぼくは、森の最奥で、何十年も前に閉館したプラネタリウム「星見館」を見つける。誰もいないはずのドームには、満天の星が投影されていた。</p>
+    <p style="margin: 0">星空の下にいたのは、白銀の髪の少女、雫。覚えているのは自分の名前だけだという彼女は、ぼくを見て、なつかしそうに微笑んだ。</p>
+    <p class="hand" style="margin: 0; font-size: 18px; color: #e8c872">――七夜目の祭りが終わるまでに、約束を思い出して。</p>
+  </div>
+</section>
+
+<!-- 場面 -->
+<section style="background: #101c3b">
+  <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding-block: 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 44px">
+    <h2 class="min" style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: .14em">七夜の場面 <span style="font-family: 'Noto Sans JP', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: .3em; color: #e8c872; margin-left: 10px">SCENES</span></h2>
+    <ol style="list-style: none; margin: 0; padding: 0 0 0 40px; display: flex; flex-direction: column; gap: 52px; background-image: linear-gradient(180deg, rgba(232,200,114,.55), rgba(232,200,114,.55)); background-repeat: no-repeat; background-position: 11px 14px; background-size: 1px calc(100% - 28px)">
+      <sc-for list="{{ scenes }}" as="s" hint-placeholder-count="3">
+        <li class="scene" style="position: relative; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 10 10" style="position: absolute; left: -40px; top: 4px"><path d="M5 0 L6.2 3.8 L10 5 L6.2 6.2 L5 10 L3.8 6.2 L0 5 L3.8 3.8 Z" fill="#e8c872"></path></svg>
+          <figure class="ph" style="margin: 0; flex: 1.4 1 420px; max-width: 100%; aspect-ratio: 3 / 2; border: 1.5px dashed rgba(232,200,114,.7); box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: center">
+            <figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; text-align: center">
+              <span style="font-size: 14px; color: #e8c872">{{ s.file }}</span>
+              <span style="font-size: 12px; color: #a9b3c8">{{ s.desc }}</span>
+            </figcaption>
+          </figure>
+          <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+            <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
+              <span class="min" style="font-size: 20px; font-weight: 800; color: #e8c872; letter-spacing: .1em">{{ s.night }}</span>
+              <span style="font-size: 13px; color: #a9b3c8">{{ s.place }}</span>
+            </p>
+            <h3 class="min" style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: .08em">{{ s.title }}</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 2; color: #dcd8cb">{{ s.text }}</p>
+          </div>
+        </li>
+      </sc-for>
+    </ol>
+    <a href="Route.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #e8c872; color: #0d1630; text-decoration: none; font-weight: 700; letter-spacing: .1em">七つの場所を星図で見る
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </a>
+  </div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      scenes: [
+        { night: '一夜目', place: '星見館', title: 'ドームの下の少女', file: 'cg/cg-01.png', desc: '投影された星空の下で振り返る雫',
+          text: '閉館したはずのドームに、満天の星が映っていた。古い投影機の前で振り返った少女は、ぼくの名前を知っていた。「やっと来てくれた。……でも、どうしてだったか思い出せないの」' },
+        { night: '四夜目', place: '月見の池', title: '星座早見盤の指す先', file: 'cg/cg-02.png', desc: '月見の池のほとりで星を指すノア',
+          text: '天文部のノアは、星見館の閉館した年の星図を持っていた。「この夏の空と、何十年も前の空。並べると、ひとつだけ星が足りないの」' },
+        { night: '六夜目', place: '古い祠', title: '手のひらの星', file: 'cg/cg-03.png', desc: '祠の前で星の光をすくう雫',
+          text: '杉の根元の祠の前で、雫は小さな光を両手ですくった。「あと一夜で、わたしはここにいられなくなる。その前に、あなたと見たい星があるの」' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
