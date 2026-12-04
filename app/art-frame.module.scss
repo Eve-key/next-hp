@@ -1,0 +1,43 @@
+.frame {
+  position: relative;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+
+  img { object-fit: cover; }
+}
+
+.round { border-radius: 50%; }
+
+/* 差し替え枠：夜の面に星の金の破線、ファイル名と内容 */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--night-2);
+  background-image: repeating-linear-gradient(135deg, rgb(232 200 114 / 7%) 0 1px, transparent 1px 12px);
+  border: 1.5px dashed rgb(232 200 114 / 70%);
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .3rem;
+    padding: .75rem;
+    text-align: center;
+  }
+}
+
+.file {
+  color: var(--star);
+  font-size: .85rem;
+  letter-spacing: .04em;
+  word-break: break-all;
+}
+
+.label {
+  color: var(--mist);
+  font-size: .78rem;
+  line-height: 1.6;
+}

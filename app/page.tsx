@@ -1,127 +1,176 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { assetPath } from "./asset-path";
-import { characters } from "./characters";
+import ArtFrame from "./art-frame";
+import { faceImage, heroines } from "./content/heroines";
+import { banners, catchCopy, intro, keyVisual, marquee, news, release } from "./content/site";
 import SiteFrame from "./site-frame";
-import { concept, episodes, fanNotice, hero, keyVisual, siteTagline } from "./site-content";
 import styles from "./page.module.scss";
 
-const petals = [6, 19, 34, 52, 71, 88];
+const stars = [
+  [90, 80, 1.4], [210, 150, 1], [330, 60, 1.6], [470, 120, 1], [620, 40, 1.2], [760, 100, 1.5],
+  [900, 50, 1], [1040, 130, 1.3], [1180, 70, 1], [1320, 160, 1.6], [1400, 40, 1.1], [150, 260, 1.2],
+] as const;
 
-const galleryStrip = [keyVisual, ...episodes, ...characters.slice(0, 3)];
+const fireflies = [
+  { left: "6%", top: "82%", delay: "0s", duration: "8s" },
+  { left: "18%", top: "90%", delay: "-2.5s", duration: "10s" },
+  { left: "47%", top: "86%", delay: "-5s", duration: "8s" },
+  { left: "71%", top: "92%", delay: "-1.2s", duration: "11s" },
+  { left: "90%", top: "80%", delay: "-6.5s", duration: "8s" },
+];
+
+const treeline = "M0 90 L0 50 L40 24 L70 52 L110 14 L150 46 L190 30 L230 58 L270 18 L320 50 L360 34 L410 60 L450 16 L500 48 L540 36 L590 62 L630 22 L680 52 L720 34 L770 60 L810 12 L860 48 L900 32 L950 58 L990 20 L1040 50 L1080 34 L1130 62 L1170 16 L1220 48 L1260 30 L1310 58 L1350 32 L1400 52 L1440 36 L1440 90 Z";
+
+function Arrow() {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+function Lantern() {
+  return (
+    <svg aria-hidden="true" className={styles.lantern} width="44" height="100" viewBox="0 0 44 100">
+      <line x1="22" y1="0" x2="22" y2="18" stroke="#a9b3c8" strokeWidth="1.2" />
+      <rect x="14" y="18" width="16" height="6" rx="1" fill="#2a2a2a" />
+      <ellipse className={styles.lanternGlow} cx="22" cy="48" rx="18" ry="24" fill="#e2754f" />
+      <g stroke="#b5502f" strokeWidth="1" fill="none">
+        <path d="M5 40 Q22 44 39 40" /><path d="M4 48 Q22 52 40 48" /><path d="M5 56 Q22 60 39 56" />
+      </g>
+      <rect x="14" y="72" width="16" height="6" rx="1" fill="#2a2a2a" />
+      <line x1="22" y1="78" x2="22" y2="96" stroke="#e2754f" strokeWidth="1.6" />
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
     <SiteFrame current="/">
       <main>
         <section className={styles.hero} aria-labelledby="title">
-          <div className={styles.heroStage}>
-            <div className={styles.heroArt}>
-              <Image src={assetPath(keyVisual.image)} alt={keyVisual.alt} fill fetchPriority="high" sizes="100vw" />
-            </div>
-            <div className={styles.petals} aria-hidden="true">
-              {petals.map((left, index) => (
-                <span key={left} style={{ "--left": `${left}%`, "--order": index } as CSSProperties} />
+          <svg aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" className={styles.sky}>
+            <g fill="#f2eee0">
+              {stars.map(([cx, cy, r], index) => (
+                <circle key={`${cx}-${cy}`} className={styles.twinkle} cx={cx} cy={cy} r={r} style={{ animationDelay: `${-index * 0.37}s` }} />
               ))}
-            </div>
+            </g>
+            <g className={styles.shoot}><line x1="1300" y1="60" x2="1380" y2="14" stroke="#f2eee0" strokeWidth="1.6" strokeLinecap="round" /></g>
+          </svg>
+          <div aria-hidden="true" className={styles.fireflies}>
+            {fireflies.map((fly) => (
+              <span key={fly.left} style={{ left: fly.left, top: fly.top, animationDelay: fly.delay, animationDuration: fly.duration } as CSSProperties} />
+            ))}
           </div>
 
-          <div className={styles.heroCopy}>
-            <span className={styles.heroThread} aria-hidden="true" />
-            <p className={styles.heroLabel} lang="en">{hero.label}</p>
-            <h1 id="title"><span>木組みの街、</span><span>春日和。</span></h1>
-            <p className={styles.heroTagline}>{siteTagline}</p>
-            <p className={styles.heroLead}>{hero.lead}</p>
-            <div className={styles.heroActions}>
-              <Link href="/story/" className={styles.primary}>物語を読む <span aria-hidden="true">→</span></Link>
-              <Link href="/characters/" className={styles.ghost}>登場人物を見る <span aria-hidden="true">→</span></Link>
+          <div className={styles.heroInner}>
+            <div className={styles.titleBlock}>
+              <h1 id="title" className={styles.title}>
+                <span>星降る</span>
+                <span className={styles.titleAccent}>森の七夜</span>
+              </h1>
+              <div className={styles.catchBlock}>
+                <p className={styles.catch}>{catchCopy.map((line) => <span key={line}>{line}</span>)}</p>
+                <Lantern />
+              </div>
             </div>
-            <p className={styles.heroNotice}>{fanNotice}</p>
+            <ArtFrame
+              src={keyVisual.image}
+              alt={keyVisual.alt}
+              ratio="3 / 2"
+              label="キービジュアル 1536×1024：森の丘と星見館のドーム、浴衣の4人"
+              sizes="(max-width: 900px) 100vw, 860px"
+              priority
+              className={styles.keyVisual}
+            />
           </div>
-        </section>
 
-        <section className={styles.concept} aria-labelledby="concept">
-          <div className={styles.conceptInner}>
-            <div className={styles.conceptHead}>
-              <p lang="en">{concept.label}</p>
-              <h2 id="concept">
-                {concept.heading.map((phrase) => <span key={phrase}>{phrase}</span>)}
-              </h2>
-            </div>
-            <div className={styles.conceptBody}>
-              {concept.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            </div>
-          </div>
-        </section>
+          <svg aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" className={styles.treeline}>
+            <path d={treeline} />
+          </svg>
 
-        <section className={styles.castSection} aria-labelledby="cast">
-          <div className={styles.castInner}>
-            <div className={styles.sectionHead}>
-              <p lang="en">CHARACTER</p>
-              <h2 id="cast"><span>春の制服で</span><span>出会う、5人。</span></h2>
-              <Link href="/characters/" className={styles.more}>登場人物を見る <span aria-hidden="true">→</span></Link>
-            </div>
-            <ul className={styles.cast}>
-              {characters.map((character) => (
-                <li key={character.id} style={{ "--accent": character.color, "--tint": character.paper } as CSSProperties}>
-                  <Link href={`/characters/${character.id}/`}>
-                    <div className={styles.castArt}>
-                      <Image src={assetPath(character.image)} alt="" fill sizes="(max-width: 760px) 44vw, 240px" />
-                    </div>
-                    <div className={styles.castName}>
-                      <strong>{character.name}</strong>
-                      <span lang="en">{character.roman}</span>
-                      <em>{character.cafe}</em>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className={styles.sceneSection} aria-labelledby="scenes">
-          <div className={styles.sceneInner}>
-            <div className={styles.sectionHead}>
-              <p lang="en">STORY</p>
-              <h2 id="scenes"><span>喫茶店の、</span><span>春のひとこま。</span></h2>
-              <Link href="/story/" className={styles.more}>物語を読む <span aria-hidden="true">→</span></Link>
-            </div>
-            <div className={styles.scenes}>
-              {episodes.map((episode) => (
-                <article className={styles.scene} key={episode.id}>
-                  <Link href={`/story/#${episode.id}`}>
-                    <div className={styles.sceneArt}>
-                      <Image src={assetPath(episode.image)} alt={episode.alt} fill sizes="(max-width: 900px) 92vw, 560px" />
-                    </div>
-                    <div className={styles.sceneCopy}>
-                      <p className={styles.sceneNumber}><b lang="en">{episode.number}</b><span lang="en">{episode.label}</span></p>
-                      <h3>{episode.title}</h3>
-                      <p className={styles.sceneTeaser}>{episode.teaser}</p>
-                    </div>
-                  </Link>
-                </article>
-              ))}
+          <div className={styles.release}>
+            <div className={styles.releaseInner}>
+              <p className={styles.releaseText}>
+                <strong>{release.date}</strong>
+                <span>{release.platform}</span>
+              </p>
+              <div className={styles.actions}>
+                <Link href="/special/" className={styles.primary}>予約特典を見る</Link>
+                <Link href="/special/" className={styles.ghost}>体験版</Link>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className={styles.gallerySection} aria-labelledby="gallery">
-          <div className={styles.galleryInner}>
-            <div className={styles.sectionHead}>
-              <p lang="en">GALLERY</p>
-              <h2 id="gallery"><span>集めた、</span><span>春の絵。</span></h2>
-              <Link href="/gallery/" className={styles.more}>ギャラリーを見る <span aria-hidden="true">→</span></Link>
-            </div>
-            <ul className={styles.strip} aria-hidden="true">
-              {galleryStrip.map((piece) => (
-                <li key={piece.image}>
-                  <Image src={assetPath(piece.image)} alt="" fill sizes="(max-width: 760px) 30vw, 200px" />
-                </li>
-              ))}
-            </ul>
+        <div aria-hidden="true" className={styles.marquee}>
+          <div className={styles.marqueeTrack}>
+            {[0, 1].flatMap((copy) => marquee.flatMap((text) => [
+              <span key={`${copy}-${text}`}>{text}</span>,
+              <span key={`${copy}-${text}-mark`}>✧</span>,
+            ]))}
           </div>
+        </div>
+
+        <section className={styles.intro} aria-labelledby="intro">
+          <h2 id="intro">{intro.heading.map((line) => <span key={line}>{line}</span>)}</h2>
+          <div className={styles.introBody}>
+            <p>{intro.body}</p>
+            <Link href="/story/" className={styles.more}>ものがたりを読む <Arrow /></Link>
+          </div>
+        </section>
+
+        <section className={styles.news} aria-labelledby="news">
+          <div className={styles.newsHead}>
+            <h2 id="news">お知らせ</h2>
+            <span lang="en">NEWS</span>
+          </div>
+          <ul>
+            {news.map((item) => (
+              <li key={`${item.date}-${item.title}`}>
+                <time>{item.date}</time>
+                <span className={styles.tag} data-tone={item.tone}>{item.tag}</span>
+                <Link href={item.href}>{item.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.cast} aria-labelledby="cast">
+          <div className={styles.castHead}>
+            <h2 id="cast">登場人物 <span lang="en">CHARACTER</span></h2>
+            <Link href="/characters/" className={styles.more}>4人を詳しく見る</Link>
+          </div>
+          <ul className={styles.castList}>
+            {heroines.map((heroine) => (
+              <li key={heroine.id}>
+                <Link href={`/characters/${heroine.id}/`} className={styles.castCard}>
+                  <ArtFrame src={faceImage(heroine.id, 1)} alt="" ratio="1 / 1" round sizes="240px" />
+                  <span className={styles.castStar}>{heroine.star}</span>
+                  <span className={styles.castName}>{heroine.name}</span>
+                  <span className={styles.castRole}>{heroine.role}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.banners} aria-label="バナー">
+          <ul>
+            {banners.map((banner) => (
+              <li key={banner.title}>
+                <Link href={banner.href} className={styles.banner}>
+                  {banner.image
+                    ? <ArtFrame src={banner.image} alt="" ratio="3 / 2" sizes="120px" className={styles.bannerArt} />
+                    : <span className={styles.bannerPlay} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M10 8.5l5 3.5-5 3.5z" /></svg></span>}
+                  <span className={styles.bannerText}>
+                    <strong>{banner.title}</strong>
+                    <span>{banner.text}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
     </SiteFrame>

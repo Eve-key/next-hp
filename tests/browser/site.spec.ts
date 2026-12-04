@@ -1,4 +1,4 @@
-﻿import { expect, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 const profiles = [
   ["cocoa", "ココア"],
@@ -8,24 +8,17 @@ const profiles = [
   ["sharo", "シャロ"],
 ];
 
-test("TOP links to the story, character index and gallery", async ({ page }) => {
+test("TOP shows the title, placeholders and site menu", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("entrance-seen", "1"));
   await page.goto("./");
-  const nav = page.getByRole("navigation", { name: "メインナビゲーション" });
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("木組みの街、春日和。");
-
-  await nav.getByRole("link", { name: "STORY" }).click();
-  await expect(page).toHaveURL(/\/story\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("喫茶店からはじまる春。");
-
-  await nav.getByRole("link", { name: "CHARACTER" }).click();
-  await expect(page).toHaveURL(/\/characters\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("登場人物");
-
-  await nav.getByRole("link", { name: "GALLERY" }).click();
-  await expect(page).toHaveURL(/\/gallery\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ギャラリー");
-  await nav.getByRole("link", { name: "TOP" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("木組みの街、春日和。");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("星降る森の七夜");
+  const nav = page.getByRole("navigation", { name: "サイト内メニュー" });
+  await expect(nav.getByRole("link")).toHaveCount(6);
+  await expect(nav.getByRole("link", { name: /トップ/ })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("[data-placeholder]", { hasText: "key-visual.png" })).toHaveCount(1);
+  const broken = await page.locator("img").evaluateAll((images) =>
+    images.filter((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth === 0).length);
+  expect(broken).toBe(0);
 });
 
 for (const [id, name] of profiles) {
@@ -64,28 +57,6 @@ test("mobile gallery opens an image and restores keyboard focus on Escape", asyn
   await expect(trigger).toBeFocused();
   const overflowing = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   expect(overflowing).toBe(false);
-});
-
-test("TOP stages art, title and CTA while respecting reduced motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("./");
-  const hero = page.getByRole("region", { name: /木組みの街、\s*春日和。/ });
-  const timing = async () => hero.evaluate((section) => {
-    const elements = [section.querySelector("img"), section.querySelector("h1"), section.querySelector("a")];
-    return elements.map((element) => {
-      if (!element) throw new Error("Missing hero element");
-      const style = getComputedStyle(element);
-      return { animation: style.animationName, delay: parseFloat(style.animationDelay) };
-    });
-  });
-  const [art, title, cta] = await timing();
-  expect([art, title, cta].every(({ animation }) => animation !== "none")).toBe(true);
-  expect(art.delay).toBeLessThan(title.delay);
-  expect(title.delay).toBeLessThan(cta.delay);
-
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  expect((await timing()).every(({ animation }) => animation === "none")).toBe(true);
-  await expect(hero.getByRole("link", { name: "物語を読む" })).toBeVisible();
 });
 
 test("character picker changes the portrait and keeps the selected character in the URL", async ({ page }) => {

@@ -1,12 +1,14 @@
 ﻿import type { Metadata } from "next";
 import "@fontsource-variable/noto-sans-jp";
-import "@fontsource-variable/noto-serif-jp";
-import { siteTitle } from "./site-content";
+import "@fontsource/shippori-mincho-b1/700.css";
+import "@fontsource/shippori-mincho-b1/800.css";
+import "@fontsource/klee-one/600.css";
+import { siteDescription, siteTitle } from "./content/site";
 import "./globals.scss";
 
 export const metadata: Metadata = {
   title: { default: siteTitle, template: `%s | ${siteTitle}` },
-  description: "ココア、チノ、リゼ、千夜、シャロとめぐる春の喫茶店。『ご注文はうさぎですか？』の非公式ファンサイト。",
+  description: siteDescription,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,0 +1,149 @@
+/* 星降る森の七夜：ページ間で共有する字組み・枠・演出 */
+
+@mixin container($max: 1280px) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter-end);
+}
+
+/* 小さな欧文ラベル（STORY など） */
+@mixin label {
+  margin: 0;
+  color: var(--star);
+  font: 400 var(--t-label) / 1.6 var(--gothic);
+  letter-spacing: .4em;
+}
+
+@mixin mincho($size, $weight: 800) {
+  margin: 0;
+  font: $weight #{$size} / 1.35 var(--mincho);
+  letter-spacing: .14em;
+}
+
+/* ページの見出し（ラベル＋大見出し） */
+@mixin page-title {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+
+  p { @include label; }
+  h1 { @include mincho(var(--t-h1)); letter-spacing: .2em; }
+}
+
+/* 節の見出し（和文＋小さな欧文） */
+@mixin section-title {
+  @include mincho(var(--t-h2));
+
+  span {
+    margin-left: .7rem;
+    color: var(--star);
+    font: 400 var(--t-label) / 1 var(--gothic);
+    letter-spacing: .3em;
+  }
+}
+
+@mixin pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .95rem;
+  letter-spacing: .1em;
+  white-space: nowrap;
+  transition: transform .2s ease, box-shadow .2s ease;
+
+  &:hover { transform: translateY(-2px); box-shadow: 0 0 22px -4px rgb(232 200 114 / 55%); }
+}
+
+@mixin primary-action {
+  @include pill;
+  color: var(--night);
+  background: var(--star);
+  border: 1px solid var(--star);
+
+  &:hover { color: var(--night); }
+}
+
+@mixin ghost-action {
+  @include pill;
+  color: var(--star);
+  background: transparent;
+  border: 1px solid var(--star);
+}
+
+/* 夜の面のカード */
+@mixin panel {
+  background: var(--night-2);
+  border: 1px solid rgb(232 200 114 / 25%);
+  border-radius: 10px;
+}
+
+@mixin lift {
+  transition: transform .3s ease;
+
+  &:hover { transform: translateY(-4px); }
+}
+
+/* ---- keyframes ---- */
+@keyframes twinkle {
+  0%, 100% { opacity: .25; }
+  50% { opacity: 1; }
+}
+
+@keyframes shoot {
+  0%, 78% { transform: translate(0, 0); opacity: 0; }
+  80% { opacity: 1; }
+  92% { transform: translate(-420px, 240px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes firefly {
+  0% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: .95; }
+  50% { transform: translate(26px, -60px); opacity: .5; }
+  80% { opacity: .95; }
+  100% { transform: translate(-14px, -130px); opacity: 0; }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: .85; }
+  45% { opacity: 1; }
+  55% { opacity: .75; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes rise {
+  from { opacity: .001; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+@mixin firefly-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--firefly);
+  box-shadow: 0 0 10px 3px rgb(200 230 106 / 55%);
+  animation: firefly 8s ease-in-out infinite;
+  pointer-events: none;
+}
