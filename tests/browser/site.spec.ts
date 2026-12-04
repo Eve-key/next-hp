@@ -21,6 +21,43 @@ test("TOP shows the title, placeholders and site menu", async ({ page }) => {
   expect(broken).toBe(0);
 });
 
+test("entrance appears once per session and can be skipped", async ({ page }) => {
+  await page.goto("./");
+  const entrance = page.getByRole("dialog", { name: "星見館の入口" });
+  await expect(entrance).toBeVisible();
+  await entrance.getByRole("button", { name: "スキップしてTOPへ" }).click();
+  await expect(entrance).toBeHidden();
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "星見館の入口" })).toHaveCount(0);
+});
+
+test("entrance is not shown on other pages", async ({ page }) => {
+  await page.goto("story/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "星見館の入口" })).toHaveCount(0);
+});
+
+test("entrance under reduced motion opens the forest at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const entrance = page.getByRole("dialog", { name: "星見館の入口" });
+  await entrance.getByRole("button", { name: "星を灯す" }).click();
+  const enter = entrance.getByRole("button", { name: "森へ入る" });
+  await expect(enter).toBeVisible({ timeout: 500 });
+  await enter.click();
+  await expect(entrance).toBeHidden();
+});
+
+test("Escape skips the entrance", async ({ page }) => {
+  await page.goto("./");
+  const entrance = page.getByRole("dialog", { name: "星見館の入口" });
+  await expect(entrance).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(entrance).toBeHidden();
+});
+
 for (const [id, name] of profiles) {
   test(`${name} can be opened directly and has a loaded portrait`, async ({ page }) => {
     const response = await page.goto(`characters/${id}/`);

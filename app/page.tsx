@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ArtFrame from "./art-frame";
+import Entrance from "./entrance/entrance";
 import { faceImage, heroines } from "./content/heroines";
 import { banners, catchCopy, intro, keyVisual, marquee, news, release } from "./content/site";
 import SiteFrame from "./site-frame";
@@ -47,6 +48,7 @@ function Lantern() {
 export default function Home() {
   return (
     <SiteFrame current="/">
+      <Entrance />
       <main>
         <section className={styles.hero} aria-labelledby="title">
           <svg aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" className={styles.sky}>
@@ -65,7 +67,7 @@ export default function Home() {
 
           <div className={styles.heroInner}>
             <div className={styles.titleBlock}>
-              <h1 id="title" className={styles.title}>
+              <h1 id="title" className={styles.title} tabIndex={-1}>
                 <span>星降る</span>
                 <span className={styles.titleAccent}>森の七夜</span>
               </h1>
