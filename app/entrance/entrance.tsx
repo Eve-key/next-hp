@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type SyntheticEvent } from "react";
 import { siteTitle } from "../content/site";
 import { hasSeenEntrance, markEntranceSeen, sessionStore } from "./entrance-state";
 import styles from "./entrance.module.scss";
@@ -27,27 +27,46 @@ export default function Entrance() {
   const seen = useSyncExternalStore(noopSubscribe, () => hasSeenEntrance(sessionStore()), () => true);
   const [closed, setClosed] = useState(false);
   const [lit, setLit] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const lightButton = useRef<HTMLButtonElement>(null);
+  const enterButton = useRef<HTMLButtonElement>(null);
   const open = !seen && !closed;
 
+  // ネイティブのモーダルにして、フォーカスの閉じ込め・Esc・背面の操作不可をブラウザに任せる
   useEffect(() => {
-    if (open) lightButton.current?.focus();
+    const element = dialog.current;
+    if (!open || !element || element.open) return;
+    element.showModal();
+    lightButton.current?.focus();
   }, [open]);
+
+  // 「森へ入る」が現れたら、そこへフォーカスを移す（演出があるときは現れるのを待つ）
+  useEffect(() => {
+    if (!lit) return;
+    // 押したボタンは消えるので、まずダイアログ自体にフォーカスを預ける
+    dialog.current?.focus();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const id = window.setTimeout(() => enterButton.current?.focus(), reduced ? 0 : 4300);
+    return () => window.clearTimeout(id);
+  }, [lit]);
 
   if (!open) return null;
 
   function close() {
     markEntranceSeen(sessionStore());
+    dialog.current?.close();
     setClosed(true);
     requestAnimationFrame(() => document.getElementById("title")?.focus());
   }
 
-  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === "Escape") close();
+  // Esc（ブラウザの「閉じる」要求）はスキップと同じ扱いにする
+  function onCancel(event: SyntheticEvent<HTMLDialogElement>) {
+    event.preventDefault();
+    close();
   }
 
   return (
-    <div className={`${styles.entrance} ${lit ? styles.lit : ""}`} role="dialog" aria-modal="true" aria-label="星見館の入口" onKeyDown={onKeyDown}>
+    <dialog ref={dialog} tabIndex={-1} className={`${styles.entrance} ${lit ? styles.lit : ""}`} aria-label="星見館の入口" onCancel={onCancel}>
       <div className={styles.top}>
         <p>灯森村 星見館</p>
         <button type="button" className={styles.skip} onClick={close}>
@@ -83,15 +102,15 @@ export default function Entrance() {
         <p className={styles.title}>{siteTitle}</p>
 
         {lit ? (
-          <div className={styles.after}>
-            <button type="button" className={styles.enter} onClick={close}>
+          <div key="after" className={styles.after}>
+            <button ref={enterButton} type="button" className={styles.enter} onClick={close}>
               森へ入る
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </button>
             <p role="status" className={styles.whisper}>――七つの夜が、はじまる。</p>
           </div>
         ) : (
-          <div className={styles.before}>
+          <div key="before" className={styles.before}>
             <button ref={lightButton} type="button" className={styles.light} onClick={() => setLit(true)}>星を灯す</button>
             <p>押すとドームに星が投影され、森の入口が開きます</p>
           </div>
@@ -101,6 +120,6 @@ export default function Entrance() {
       <svg aria-hidden="true" viewBox="0 0 1440 140" preserveAspectRatio="none" className={styles.forest}>
         <path d={treeline} fill="#1c3a30" />
       </svg>
-    </div>
+    </dialog>
   );
 }

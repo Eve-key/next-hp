@@ -33,7 +33,7 @@ export default function ArtFrame({
   if (artExists(src)) {
     return (
       <figure className={shape} style={{ aspectRatio: ratio }}>
-        <Image src={assetPath(src)} alt={alt} fill sizes={sizes} fetchPriority={priority ? "high" : undefined} />
+        <Image src={assetPath(src)} alt={alt} fill sizes={sizes} fetchPriority={priority ? "high" : undefined} loading={priority ? "eager" : undefined} />
       </figure>
     );
   }

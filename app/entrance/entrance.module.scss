@@ -5,11 +5,22 @@
   position: fixed;
   inset: 0;
   z-index: 100;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  color: var(--moon);
+  border: 0;
   display: flex;
   flex-direction: column;
   overflow: auto;
   background: var(--night);
   padding-top: env(safe-area-inset-top, 0px);
+
+  &::backdrop { background: var(--night); }
+  &:focus { outline: none; }
 }
 
 .top {
@@ -94,7 +105,13 @@
   p { margin: 0; color: var(--mist); font-size: .82rem; }
 }
 
-.after { animation: rise .8s 4.2s cubic-bezier(.2, .7, .2, 1) both; }
+.after { animation: appear .8s 4.2s cubic-bezier(.2, .7, .2, 1) both; }
+
+@keyframes appear {
+  from { visibility: hidden; opacity: .001; transform: translateY(12px); }
+  1% { visibility: visible; }
+  to { visibility: visible; opacity: 1; transform: none; }
+}
 
 .light {
   @include ghost-action;

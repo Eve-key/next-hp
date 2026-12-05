@@ -51,6 +51,30 @@ test("Escape skips the entrance", async ({ page }) => {
   await expect(entrance).toBeHidden();
 });
 
+test("entrance keeps keyboard focus and Escape after lighting the stars", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./");
+  const entrance = page.getByRole("dialog", { name: "星見館の入口" });
+  await expect(entrance.getByRole("button", { name: "星を灯す" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  expect(await entrance.evaluate((dialog) => dialog.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(entrance).toBeHidden();
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+});
+
+test("entrance moves focus to the way in once it appears", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const entrance = page.getByRole("dialog", { name: "星見館の入口" });
+  await entrance.getByRole("button", { name: "星を灯す" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(entrance.getByRole("button", { name: "森へ入る" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(entrance).toBeHidden();
+});
+
 test("story lists three nights in order and leads to the star map", async ({ page }) => {
   await page.goto("story/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("ものがたり");
