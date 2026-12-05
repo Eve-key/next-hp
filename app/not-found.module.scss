@@ -1,0 +1,19 @@
+@use "night" as *;
+
+.page {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-height: 60vh;
+  padding-block: 6rem;
+
+  > p:first-child { @include label; }
+  h1 { @include mincho(var(--t-h1)); letter-spacing: .14em; }
+}
+
+.lead { max-width: 32em; margin: 0; color: var(--moon-soft); line-height: 2; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.primary { @include primary-action; }
+.ghost { @include ghost-action; }

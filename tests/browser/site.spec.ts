@@ -157,6 +157,24 @@ test("unknown heroine returns 404", async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
+test("special lists products and spec, and fits a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("special/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("製品・特典");
+  await expect(page.getByRole("row", { name: /ジャンル/ }).getByRole("cell")).toHaveText("夏の夜の森と星の恋愛アドベンチャー");
+  await expect(page.getByRole("row", { name: /レーティング/ }).getByRole("cell")).toHaveText("全年齢");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("missing pages show the forest 404 with a way home", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("entrance-seen", "1"));
+  const response = await page.goto("no-such-page/");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("この先は森の外です");
+  await page.getByRole("link", { name: "トップへ戻る" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("星降る森の七夜");
+});
+
 test("gallery filters six CG and shows placeholders until art arrives", async ({ page }) => {
   await page.goto("gallery/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("ギャラリー");
