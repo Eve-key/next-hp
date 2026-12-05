@@ -1,0 +1,21 @@
+/* 3D のキャンバスは親いっぱいに広がる。描けるまでは透明で場所だけ取る */
+.stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .8s ease;
+
+  &[data-three-ready] { opacity: 1; }
+}
+
+.interactive {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+
+  &:active { cursor: grabbing; }
+}
