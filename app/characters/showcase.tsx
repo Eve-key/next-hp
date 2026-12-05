@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ArtFrame from "../art-frame";
+import AmbientBackdrop from "./ambient-backdrop";
 import { heroineNeighbors, standImage, type Heroine } from "../content/heroines";
 import MessageWindow from "./message-window";
 import OutfitSwitcher from "./outfit-switcher";
@@ -16,6 +17,7 @@ export default function HeroineShowcase({ heroine }: { heroine: Heroine }) {
 
   return (
     <div className={styles.page}>
+      <AmbientBackdrop density="medium" className={styles.showcaseAmbient} />
       <div className={styles.head}>
         <div className={styles.title}>
           <p lang="en">CHARACTER</p>

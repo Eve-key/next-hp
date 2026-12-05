@@ -24,9 +24,11 @@
 .chartSection { @include container; }
 
 .chartFrame {
+  --pad-top: 1.5rem;
+  --pad-x: clamp(1rem, 4vw, 3.5rem);
   position: relative;
   overflow: hidden;
-  padding: 1.5rem clamp(1rem, 4vw, 3.5rem) 2.25rem;
+  padding: var(--pad-top) var(--pad-x) 2.25rem;
   background: var(--night-3);
   border: 1px solid var(--line-star);
   border-radius: 16px;
@@ -124,6 +126,47 @@
   .desk { display: none; }
   .mobile { display: block; }
   .star { left: var(--mx); top: var(--my); }
+}
+
+/*
+ * 3D の星図が描けたら：平面の格子・線・星の形は隠し、名前のボタンだけを3Dの星の位置に重ねる。
+ * ボタンはキャンバスより手前。ボタン以外の場所のドラッグはキャンバスに届く。
+ * --sx/--sy はキャンバス左上からの px（star-map.tsx が毎フレーム書く）。.chart は余白の分だけずれている。
+ */
+.chartFrame:has(canvas[data-three-ready]) {
+  .grid, .path { display: none; }
+
+  .chart {
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .star {
+    left: calc(var(--sx) - var(--pad-x));
+    top: calc(var(--sy) - var(--pad-top));
+    pointer-events: auto;
+    opacity: calc(1 - var(--sd, 0) * .35);
+    transition: opacity .3s;
+
+    &:focus-visible {
+      outline: none;
+
+      .starLabel { outline: 2px solid var(--star); outline-offset: 3px; }
+    }
+  }
+
+  .on { opacity: 1; }
+
+  .core, .ring { visibility: hidden; }
+
+  .starLabel {
+    padding: .1rem .45rem;
+    border-radius: 6px;
+    text-shadow: 0 0 6px var(--night), 0 0 2px var(--night);
+  }
+
+  .star:hover .starLabel { color: var(--moon); }
+  .on .starLabel, .on:hover .starLabel { color: var(--star); }
 }
 
 /* ===== 選んだ夜 ===== */

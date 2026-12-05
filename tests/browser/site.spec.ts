@@ -115,6 +115,35 @@ test("star map fits a phone and every star is reachable by Tab", async ({ page }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+for (const [label, href] of [["TOP", "./"], ["story", "story/"], ["star map", "starmap/"], ["heroine", "characters/shizuku/"], ["gallery", "gallery/"]]) {
+  test(`${label} draws its 3D scene when motion is allowed`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.addInitScript(() => sessionStorage.setItem("entrance-seen", "1"));
+    await page.goto(href);
+    await expect(page.locator("canvas[data-three-ready]").first()).toBeAttached({ timeout: 15000 });
+  });
+}
+
+test("3D stays off under reduced motion and the flat art remains", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => sessionStorage.setItem("entrance-seen", "1"));
+  await page.goto("./");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.waitForTimeout(1000);
+  await expect(page.locator("canvas[data-three-ready]")).toHaveCount(0);
+});
+
+test("star map buttons still drive the 3D chart by keyboard", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("starmap/");
+  await expect(page.locator("canvas[data-three-ready]").first()).toBeAttached({ timeout: 15000 });
+  const sixth = page.getByRole("button", { name: "六夜目 古い祠" });
+  await sixth.focus();
+  await page.keyboard.press("Enter");
+  await expect(sixth).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { level: 2, name: "古い祠" })).toBeVisible();
+});
+
 const heroines = [
   ["shizuku", "六連 雫"],
   ["orika", "琴吹 織歌"],

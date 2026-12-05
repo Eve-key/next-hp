@@ -8,7 +8,21 @@
   padding-block: 3.5rem 6rem;
 }
 
-.title { @include page-title; }
+.title {
+  @include page-title;
+  /* 背景の粒子（z-index: -1）を見出しの後ろに置く */
+  position: relative;
+  isolation: isolate;
+}
+
+/* ===== 見出しの背後の星と蛍（3D・装飾のみ）。一覧の上にはかからない ===== */
+.titleAmbient {
+  position: absolute;
+  z-index: -1;
+  inset: -2.5rem -1rem -1rem;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 80% 90% at 30% 50%, #000 40%, transparent);
+}
 
 .intro {
   max-width: 34em;

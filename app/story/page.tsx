@@ -4,6 +4,7 @@ import ArtFrame from "../art-frame";
 import { nightLabel } from "../content/places";
 import { scenes, synopsis } from "../content/site";
 import SiteFrame, { Sparkle } from "../site-frame";
+import StoryDome from "./story-dome";
 import styles from "./story.module.scss";
 
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ export default function Story() {
               <ellipse cx="0" cy="-12" rx="20" ry="12" fill="#4a5578" stroke="#e8c872" strokeWidth="1" />
             </g>
           </svg>
+          <StoryDome />
           <header className={styles.heroInner}>
             <p lang="en">STORY</p>
             <h1>ものがたり</h1>

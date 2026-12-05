@@ -26,6 +26,14 @@
   span { @include firefly-dot; }
 }
 
+/* 3D の星空が描けたら、平面版の星・流れ星・蛍を隠す（文字や画像はそのまま上に重なる） */
+.stage { z-index: 0; }
+
+.hero:has(canvas[data-three-ready]) {
+  .sky,
+  .fireflies { display: none; }
+}
+
 .heroInner {
   @include container;
   position: relative;
@@ -91,7 +99,10 @@
   fill: var(--forest);
 }
 
-.release { background: var(--night-2); }
+.release {
+  position: relative; /* 3D キャンバスより手前に重ねる */
+  background: var(--night-2);
+}
 
 .releaseInner {
   @include container;

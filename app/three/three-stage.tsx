@@ -139,7 +139,7 @@ export default function ThreeStage<Options>({
       ref={canvasRef}
       className={`${styles.stage} ${interactive ? styles.interactive : ""} ${className ?? ""}`}
       data-three-ready={ready ? "" : undefined}
-      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+      {...(label && ready ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     />
   );
 }

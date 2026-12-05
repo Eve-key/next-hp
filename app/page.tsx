@@ -5,6 +5,7 @@ import Entrance from "./entrance/entrance";
 import { heroines, standImage } from "./content/heroines";
 import { banners, catchCopy, intro, keyVisual, marquee, news, release } from "./content/site";
 import SiteFrame from "./site-frame";
+import TopSkyStage from "./top-sky-stage";
 import styles from "./page.module.scss";
 
 const stars = [
@@ -51,6 +52,7 @@ export default function Home() {
       <Entrance />
       <main>
         <section className={styles.hero} aria-labelledby="title">
+          <TopSkyStage className={styles.stage} />
           <svg aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" className={styles.sky}>
             <g fill="#f2eee0">
               {stars.map(([cx, cy, r], index) => (

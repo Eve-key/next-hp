@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArtFrame from "../art-frame";
+import AmbientBackdrop from "./ambient-backdrop";
 import { heroines, standImage } from "../content/heroines";
 import SiteFrame from "../site-frame";
 import styles from "./characters.module.scss";
@@ -14,6 +15,7 @@ export default function Characters() {
   return (
     <SiteFrame current="/characters/">
       <main className={styles.page}>
+        <AmbientBackdrop density="low" className={styles.rosterAmbient} />
         <header className={styles.indexHead}>
           <p lang="en">CHARACTER</p>
           <h1>登場人物</h1>

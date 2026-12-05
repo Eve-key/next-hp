@@ -1,10 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { findHeroine } from "../content/heroines";
 import { nightLabel, places } from "../content/places";
+import ThreeStage from "../three/three-stage";
 import styles from "./starmap.module.scss";
+
+const loadStarMap = () => import("../three/scenes/star-map");
+
+/** ボタンの名前がキャンバスからはみ出さないよう、左右に残す余白（px） */
+const EDGE = 44;
 
 function StarShape({ className }: { className?: string }) {
   return (
@@ -23,11 +29,27 @@ export default function StarMap({ arts, avatars }: { arts: readonly ReactNode[];
   const count = places.length;
   const place = places[selected];
   const heroine = place.who === "all" ? undefined : findHeroine(place.who);
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const onPick = useCallback((index: number) => setSelected(index), []);
+  // 3D の星の画面上の位置へボタンを動かす（キャンバス左上からの px）
+  const onProject = useCallback((points: Float32Array, width: number, height: number) => {
+    buttons.current.forEach((button, index) => {
+      if (!button) return;
+      const x = Math.min(Math.max(points[index * 3], EDGE), width - EDGE);
+      const y = Math.min(Math.max(points[index * 3 + 1], 12), height - 36);
+      button.style.setProperty("--sx", `${x.toFixed(1)}px`);
+      button.style.setProperty("--sy", `${y.toFixed(1)}px`);
+      button.style.setProperty("--sd", points[index * 3 + 2].toFixed(2));
+    });
+  }, []);
+  const stageOptions = useMemo(() => ({ selected, onPick, onProject }), [selected, onPick, onProject]);
 
   return (
     <>
       <section className={styles.chartSection} aria-label="星図">
         <div className={styles.chartFrame}>
+          <ThreeStage interactive load={loadStarMap} options={stageOptions} label="森の七つの場所の立体星図" />
           <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className={styles.grid}>
             <g fill="none" stroke="rgba(242,238,224,.07)" strokeWidth=".3" vectorEffect="non-scaling-stroke">
               <ellipse cx="50" cy="50" rx="46" ry="46" /><ellipse cx="50" cy="50" rx="32" ry="32" /><ellipse cx="50" cy="50" rx="18" ry="18" />
@@ -44,6 +66,7 @@ export default function StarMap({ arts, avatars }: { arts: readonly ReactNode[];
             {places.map((item, index) => (
               <button
                 key={item.id}
+                ref={(element) => { buttons.current[index] = element; }}
                 type="button"
                 className={`${styles.star} ${index === selected ? styles.on : ""}`}
                 aria-pressed={index === selected}
