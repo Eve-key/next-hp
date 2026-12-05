@@ -3,18 +3,23 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { assetPath } from "../asset-path";
-import type { Artwork } from "../site-content";
-import styles from "../subpage.module.scss";
+import ArtPlaceholder from "../art-placeholder";
+import type { Artwork } from "../content/site";
+import styles from "./gallery.module.scss";
 import { getFavorites, getServerFavorites, subscribeFavorites, toggleSavedFavorite } from "./favorites";
 
 const filters = [
   { value: "all", label: "すべて" },
-  { value: "scene", label: "場面イラスト" },
+  { value: "cg", label: "CG" },
+  { value: "key", label: "キービジュアル" },
   { value: "portrait", label: "立ち絵" },
   { value: "favorites", label: "お気に入り" },
 ] as const;
 
-export default function Gallery({ artwork }: { artwork: readonly Artwork[] }) {
+/** 画像が public/ に置かれているか（ページ側でビルド時に調べて渡す） */
+export type GalleryItem = Artwork & { available: boolean };
+
+export default function Gallery({ artwork }: { artwork: readonly GalleryItem[] }) {
   const [filter, setFilter] = useState<(typeof filters)[number]["value"]>("all");
   // 開いている絵は一覧の位置でなく画像パスで持つ（別タブで一覧が変わっても同じ絵を指す）
   const [activeImage, setActiveImage] = useState<string | null>(null);
@@ -98,7 +103,9 @@ export default function Gallery({ artwork }: { artwork: readonly Artwork[] }) {
                 aria-haspopup="dialog"
               >
                 <span className={styles.galleryArt}>
-                  <Image src={assetPath(item.image)} alt="" fill sizes="(max-width: 760px) 92vw, 760px" />
+                  {item.available
+                    ? <Image src={assetPath(item.image)} alt="" fill sizes="(max-width: 760px) 50vw, 320px" />
+                    : <ArtPlaceholder src={item.image} alt="" className={styles.thumbPlaceholder} />}
                   <span className={styles.galleryZoom} aria-hidden="true">＋</span>
                 </span>
                 <span className={styles.galleryLabel} aria-hidden="true">{item.title}</span>
@@ -141,7 +148,9 @@ export default function Gallery({ artwork }: { artwork: readonly Artwork[] }) {
               <button type="button" aria-label="閉じる" autoFocus onClick={() => dialog.current?.close()}>×</button>
             </figcaption>
             <div className={styles.lightboxArt}>
-              <Image src={assetPath(active.image)} alt={active.alt} fill sizes="(max-width: 900px) 94vw, 980px" />
+              {active.available
+                ? <Image src={assetPath(active.image)} alt={active.alt} fill sizes="(max-width: 900px) 94vw, 980px" />
+                : <ArtPlaceholder src={active.image} alt={active.alt} label={active.alt} className={styles.lightboxPlaceholder} />}
             </div>
             <div className={styles.lightboxNav}>
               <button type="button" aria-label="前のイラスト" onClick={() => changeArtwork(-1)}>←</button>

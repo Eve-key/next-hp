@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { artExists } from "./art-exists";
+import ArtPlaceholder from "./art-placeholder";
 import { assetPath } from "./asset-path";
 import styles from "./art-frame.module.scss";
 
@@ -36,17 +37,5 @@ export default function ArtFrame({
       </figure>
     );
   }
-  return (
-    <figure
-      className={`${shape} ${styles.placeholder}`}
-      style={{ aspectRatio: ratio }}
-      data-placeholder
-      {...(alt ? { role: "img", "aria-label": alt } : { "aria-hidden": true })}
-    >
-      <figcaption>
-        <span className={styles.file}>{src.replace(/^\/art\//, "")}</span>
-        {label && <span className={styles.label}>{label}</span>}
-      </figcaption>
-    </figure>
-  );
+  return <ArtPlaceholder src={src} alt={alt} label={label} className={`${round ? styles.round : ""} ${className ?? ""}`} style={{ aspectRatio: ratio }} />;
 }
