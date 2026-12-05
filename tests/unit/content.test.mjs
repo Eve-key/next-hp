@@ -5,7 +5,9 @@ import { places, nightLabel } from "../../app/content/places.ts";
 import { artwork, scenes } from "../../app/content/site.ts";
 
 test("four heroines in the fixed order with kanji/katakana names", () => {
-  assert.deepEqual(heroines.map((h) => h.id), ["shizuku", "orika", "noa", "hikari"]);
+  assert.deepEqual(heroines.map((h) => h.id), ["shizuku", "orika", "noa", "mia"]);
+  assert.equal(findHeroine("mia").name, "鷲宮 ミア");
+  assert.equal(findHeroine("mia").grade, "高校三年");
   for (const h of heroines) {
     assert.match(h.name, /^[\p{Script=Han}\p{Script=Katakana}ー]+ [\p{Script=Han}\p{Script=Katakana}ー]+$/u);
     assert.equal(h.lines.length, 3);
@@ -15,8 +17,8 @@ test("four heroines in the fixed order with kanji/katakana names", () => {
 });
 
 test("neighbors wrap at both ends", () => {
-  assert.equal(heroineNeighbors("shizuku").previous.id, "hikari");
-  assert.equal(heroineNeighbors("hikari").next.id, "shizuku");
+  assert.equal(heroineNeighbors("shizuku").previous.id, "mia");
+  assert.equal(heroineNeighbors("mia").next.id, "shizuku");
   assert.equal(heroineNeighbors("missing"), undefined);
 });
 
@@ -34,7 +36,7 @@ test("image paths follow the prompt sheet", () => {
 
 test("places are seven nights with valid heroine references", () => {
   assert.deepEqual(places.map((p) => p.night), [1, 2, 3, 4, 5, 6, 7]);
-  assert.deepEqual(places.map((p) => p.who), ["orika", "hikari", "orika", "noa", "all", "shizuku", "all"]);
+  assert.deepEqual(places.map((p) => p.who), ["orika", "mia", "orika", "noa", "all", "shizuku", "all"]);
   assert.equal(nightLabel(1), "一夜目");
   assert.equal(nightLabel(7), "七夜目");
 });

@@ -15,9 +15,9 @@ export const places = [
     image: "/art/place/1-torii.png", x: 8, y: 78, mx: 24, my: 93,
   },
   {
-    night: 2, id: "hotaru", name: "蛍の沢", kana: "ほたるのさわ", who: "hikari",
+    night: 2, id: "hotaru", name: "蛍の沢", kana: "ほたるのさわ", who: "mia",
     scene: "苔むした岩と浅い沢、無数の蛍", title: "光の川",
-    text: "幼なじみの光に連れられて入った沢は、蛍で埋めつくされていた。「毎年ここに来るのに、今年は蛍が多すぎる気がする」。光の手のひらで、一匹がいつまでも消えずに光っている。",
+    text: "ミアに手を引かれて入った沢は、蛍で埋めつくされていた。「小さいころ、ここで一緒に数えたよね。でも今年は、多すぎる気がする」。ミアの手のひらで、一匹がいつまでも消えずに光っている。",
     image: "/art/place/2-hotaru.png", x: 22, y: 58, mx: 70, my: 80,
   },
   {

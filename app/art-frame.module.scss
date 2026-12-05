@@ -9,7 +9,13 @@
 }
 
 .round { border-radius: 50%; }
-.top img { object-position: 50% 8%; }
+/* 立ち絵（縦長・全身）を丸いアイコンにするとき、顔のあたりを拡大して切り抜く */
+.top img {
+  object-fit: cover;
+  object-position: 50% 0;
+  transform: scale(2.6);
+  transform-origin: 50% 9%;
+}
 
 /* 差し替え枠：夜の面に星の金の破線、ファイル名と内容 */
 .placeholder {

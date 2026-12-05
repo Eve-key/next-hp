@@ -7,7 +7,7 @@ import styles from "./characters.module.scss";
 
 export const metadata: Metadata = {
   title: "登場人物",
-  description: "六連 雫、琴吹 織歌、天川 ノア、鷲宮 光。夏の星にちなむ4人のヒロイン。",
+  description: "六連 雫、琴吹 織歌、天川 ノア、鷲宮 ミア。夏の星にちなむ4人のヒロイン。",
 };
 
 export default function Characters() {

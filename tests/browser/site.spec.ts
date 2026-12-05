@@ -117,7 +117,7 @@ const heroines = [
   ["shizuku", "六連 雫"],
   ["orika", "琴吹 織歌"],
   ["noa", "天川 ノア"],
-  ["hikari", "鷲宮 光"],
+  ["mia", "鷲宮 ミア"],
 ];
 
 for (const [id, name] of heroines) {
@@ -134,8 +134,8 @@ test("heroine index links to each page and neighbors wrap", async ({ page }) => 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("登場人物");
   await page.getByRole("link", { name: /六連 雫/ }).first().click();
   await expect(page).toHaveURL(/\/characters\/shizuku\/$/);
-  await page.getByRole("link", { name: /前のヒロイン.*鷲宮 光/ }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("鷲宮 光");
+  await page.getByRole("link", { name: /前のヒロイン.*鷲宮 ミア/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("鷲宮 ミア");
   await page.getByRole("link", { name: /次のヒロイン.*六連 雫/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("六連 雫");
 });
@@ -145,10 +145,15 @@ test("outfit switch toggles uniform and casual without expressions", async ({ pa
   const outfits = page.getByRole("group", { name: "衣装を選ぶ" });
   await expect(outfits.getByRole("button")).toHaveText(["制服", "私服"]);
   await expect(outfits.getByRole("button", { name: "制服" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("img", { name: "制服姿の六連 雫" })).toContainText("chara/shizuku-uniform.png");
+  const uniform = page.getByRole("img", { name: "制服姿の六連 雫" });
+  await expect(uniform).toBeVisible();
+  await expect.poll(() => uniform.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  expect(await uniform.getAttribute("src")).toContain("chara/shizuku-uniform.png");
   await outfits.getByRole("button", { name: "私服" }).click();
   await expect(outfits.getByRole("button", { name: "私服" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("img", { name: "私服姿の六連 雫" })).toContainText("chara/shizuku-casual.png");
+  const casual = page.getByRole("img", { name: "私服姿の六連 雫" });
+  await expect(casual).toBeVisible();
+  await expect.poll(() => casual.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(page.getByRole("group", { name: "表情を選ぶ" })).toHaveCount(0);
 });
 
@@ -170,8 +175,8 @@ test("dialogue restarts with the new heroine after quick switches", async ({ pag
 
 test("dialogue under reduced motion shows the full line at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("characters/hikari/");
-  await expect(page.locator("[data-typed]")).toHaveText("遅い！ 蛍、もう出てきちゃってるよ！");
+  await page.goto("characters/mia/");
+  await expect(page.locator("[data-typed]")).toHaveText("おかえり。今年もちゃんと来てくれたね。");
   await expect(page.getByRole("button", { name: "次の台詞" })).toBeVisible();
 });
 

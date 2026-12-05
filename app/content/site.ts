@@ -40,7 +40,7 @@ export const synopsis = {
   body: [
     "夏休み、ぼくは山奥の灯森村にある祖母の家へ、一人で泊まりに来た。村の裏には「夜に入ってはいけない」と言われる森がある。夏祭りの七日間の夜だけ、その奥へ続く鳥居の道が開き、迷い込んだ者は帰ってこない――そんな古い言い伝えとともに。",
     "祭りの一夜目。提灯の灯りを追って鳥居をくぐったぼくは、森の最奥で、何十年も前に閉館したプラネタリウム「星見館」を見つける。誰もいないはずのドームには、満天の星が投影されていた。",
-    "星空の下にいたのは、白銀の髪の少女、雫。覚えているのは自分の名前だけだという彼女は、ぼくを見て、なつかしそうに微笑んだ。",
+    "星空の下にいたのは、ミルクティー色の長い髪の少女、雫。覚えているのは自分の名前だけだという彼女は、ぼくを見て、なつかしそうに微笑んだ。",
   ],
   promise: "――七夜目の祭りが終わるまでに、約束を思い出して。",
 } as const;
@@ -63,7 +63,7 @@ export type Artwork = {
 
 const cgs: readonly Artwork[] = [
   ...scenes.map(({ image, title, alt }) => ({ image, title, alt, kind: "cg" as const })),
-  { image: "/art/cg/cg-04.png", title: "光の川", alt: "蛍の沢で蛍を両手で包む光", kind: "cg" },
+  { image: "/art/cg/cg-04.png", title: "光の川", alt: "蛍の沢で蛍を両手で包むミア", kind: "cg" },
   { image: "/art/cg/cg-05.png", title: "提灯の灯りを追って", alt: "鳥居の下で提灯を手に手招きする織歌", kind: "cg" },
   { image: "/art/cg/cg-06.png", title: "霧の上の天の川", alt: "霧の吊り橋で流れ星を見上げる4人", kind: "cg" },
 ];
@@ -101,7 +101,7 @@ export const shopBonuses = [
   { shop: "[店舗名 A]", item: "B2タペストリー（雫）", image: "/art/shop-a.png" },
   { shop: "[店舗名 B]", item: "アクリルスタンド（織歌）", image: "/art/shop-b.png" },
   { shop: "[店舗名 C]", item: "星座ポストカード（ノア）", image: "/art/shop-c.png" },
-  { shop: "[店舗名 D]", item: "描き下ろし色紙（光）", image: "/art/shop-d.png" },
+  { shop: "[店舗名 D]", item: "描き下ろし色紙（ミア）", image: "/art/shop-d.png" },
 ] as const;
 
 export const specRows = [
