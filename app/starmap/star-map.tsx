@@ -1,0 +1,94 @@
+"use client";
+
+import Link from "next/link";
+import { useState, type CSSProperties, type ReactNode } from "react";
+import { findHeroine } from "../content/heroines";
+import { nightLabel, places } from "../content/places";
+import styles from "./starmap.module.scss";
+
+function StarShape({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 10 10" className={className}>
+      <path d="M5 0 L6.2 3.8 L10 5 L6.2 6.2 L5 10 L3.8 6.2 L0 5 L3.8 3.8 Z" />
+    </svg>
+  );
+}
+
+const deskLine = places.map((place) => `${place.x},${place.y}`).join(" ");
+const mobileLine = places.map((place) => `${place.mx},${place.my}`).join(" ");
+
+/** 森の七つの場所を星座のように結んだ星図。arts はサーバーで描いた各場所の絵 */
+export default function StarMap({ arts }: { arts: readonly ReactNode[] }) {
+  const [selected, setSelected] = useState(0);
+  const count = places.length;
+  const place = places[selected];
+  const heroine = place.who === "all" ? undefined : findHeroine(place.who);
+
+  return (
+    <>
+      <section className={styles.chartSection} aria-label="星図">
+        <div className={styles.chartFrame}>
+          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className={styles.grid}>
+            <g fill="none" stroke="rgba(242,238,224,.07)" strokeWidth=".3" vectorEffect="non-scaling-stroke">
+              <ellipse cx="50" cy="50" rx="46" ry="46" /><ellipse cx="50" cy="50" rx="32" ry="32" /><ellipse cx="50" cy="50" rx="18" ry="18" />
+              <line x1="50" y1="0" x2="50" y2="100" /><line x1="0" y1="50" x2="100" y2="50" />
+            </g>
+          </svg>
+          <div className={styles.chart} role="group" aria-label="森の七つの場所">
+            <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className={`${styles.path} ${styles.desk}`}>
+              <polyline points={deskLine} vectorEffect="non-scaling-stroke" />
+            </svg>
+            <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className={`${styles.path} ${styles.mobile}`}>
+              <polyline points={mobileLine} vectorEffect="non-scaling-stroke" />
+            </svg>
+            {places.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`${styles.star} ${index === selected ? styles.on : ""}`}
+                aria-pressed={index === selected}
+                onClick={() => setSelected(index)}
+                style={{ "--x": `${item.x}%`, "--y": `${item.y}%`, "--mx": `${item.mx}%`, "--my": `${item.my}%` } as CSSProperties}
+              >
+                <span className={styles.ring} aria-hidden="true" />
+                <StarShape className={styles.core} />
+                <span className={styles.starLabel}>{nightLabel(item.night)} {item.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.detail} aria-live="polite" key={place.id}>
+        <div className={styles.detailArt}>{arts[selected]}</div>
+        <div className={styles.detailText}>
+          <div className={styles.placeHead}>
+            <span>{nightLabel(place.night)}</span>
+            <h2>{place.name}</h2>
+            <span className={styles.kana}>{place.kana}</span>
+          </div>
+          <div className={styles.event}>
+            <h3>{place.title}</h3>
+            <p>{place.text}</p>
+          </div>
+          <div className={styles.who}>
+            <span className={styles.avatar} aria-hidden="true" />
+            <span className={styles.whoText}>
+              <span>この夜に会える人</span>
+              <strong>{heroine?.name ?? "全員"}</strong>
+            </span>
+            <Link href={heroine ? `/characters/${heroine.id}/` : "/characters/"} className={styles.whoLink}>紹介を見る</Link>
+          </div>
+          <div className={styles.steps}>
+            <button type="button" aria-label="前の夜" onClick={() => setSelected((selected + count - 1) % count)}>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+            </button>
+            <button type="button" aria-label="次の夜" className={styles.nextStep} onClick={() => setSelected((selected + 1) % count)}>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

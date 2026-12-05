@@ -67,6 +67,35 @@ test("story lists three nights in order and leads to the star map", async ({ pag
   await expect(page).toHaveURL(/\/starmap\/$/);
 });
 
+test("star map switches nights by keyboard and wraps", async ({ page }) => {
+  await page.goto("starmap/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("星図");
+  const fourth = page.getByRole("button", { name: "四夜目 月見の池" });
+  await fourth.focus();
+  await page.keyboard.press("Enter");
+  await expect(fourth).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { level: 2, name: "月見の池" })).toBeVisible();
+  await page.getByRole("button", { name: "次の夜" }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "霧の吊り橋" })).toBeVisible();
+  await page.getByRole("button", { name: "七夜目 星見館" }).click();
+  await page.getByRole("button", { name: "次の夜" }).click();
+  await expect(page.getByRole("button", { name: "一夜目 村はずれの鳥居" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("star map fits a phone and every star is reachable by Tab", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("starmap/");
+  const stars = page.getByRole("group", { name: "森の七つの場所" }).getByRole("button");
+  await expect(stars).toHaveCount(7);
+  for (const star of await stars.all()) await expect(star).toBeVisible();
+  await stars.first().focus();
+  for (let i = 1; i < 7; i++) {
+    await page.keyboard.press("Tab");
+    await expect(stars.nth(i)).toBeFocused();
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 for (const [id, name] of profiles) {
   test(`${name} can be opened directly and has a loaded portrait`, async ({ page }) => {
     const response = await page.goto(`characters/${id}/`);
