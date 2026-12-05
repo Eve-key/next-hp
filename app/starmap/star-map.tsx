@@ -18,7 +18,7 @@ const deskLine = places.map((place) => `${place.x},${place.y}`).join(" ");
 const mobileLine = places.map((place) => `${place.mx},${place.my}`).join(" ");
 
 /** 森の七つの場所を星座のように結んだ星図。arts はサーバーで描いた各場所の絵 */
-export default function StarMap({ arts }: { arts: readonly ReactNode[] }) {
+export default function StarMap({ arts, avatars }: { arts: readonly ReactNode[]; avatars: Readonly<Record<string, ReactNode>> }) {
   const [selected, setSelected] = useState(0);
   const count = places.length;
   const place = places[selected];
@@ -72,7 +72,7 @@ export default function StarMap({ arts }: { arts: readonly ReactNode[] }) {
             <p>{place.text}</p>
           </div>
           <div className={styles.who}>
-            <span className={styles.avatar} aria-hidden="true" />
+            <span className={styles.avatar} aria-hidden="true">{heroine ? avatars[heroine.id] : null}</span>
             <span className={styles.whoText}>
               <span>この夜に会える人</span>
               <strong>{heroine?.name ?? "全員"}</strong>

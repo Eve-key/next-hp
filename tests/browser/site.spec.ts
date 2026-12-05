@@ -1,14 +1,16 @@
 import { expect, test } from "@playwright/test";
 
 
-test("TOP shows the title, placeholders and site menu", async ({ page }) => {
+test("TOP shows the title, key visual and site menu", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("entrance-seen", "1"));
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("星降る森の七夜");
   const nav = page.getByRole("navigation", { name: "サイト内メニュー" });
   await expect(nav.getByRole("link")).toHaveCount(5);
   await expect(nav.getByRole("link", { name: /トップ/ })).toHaveAttribute("aria-current", "page");
-  await expect(page.locator("[data-placeholder]", { hasText: "key-visual.png" })).toHaveCount(1);
+  const keyVisual = page.getByRole("img", { name: /星見館のドーム/ });
+  await expect(keyVisual).toBeVisible();
+  await expect.poll(() => keyVisual.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   const broken = await page.locator("img").evaluateAll((images) =>
     images.filter((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth === 0).length);
   expect(broken).toBe(0);
@@ -202,7 +204,7 @@ test("missing pages show the forest 404 with a way home", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("星降る森の七夜");
 });
 
-test("gallery filters six CG and shows placeholders until art arrives", async ({ page }) => {
+test("gallery filters six CG", async ({ page }) => {
   await page.goto("gallery/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("ギャラリー");
   await expect(page.getByRole("button", { name: /を拡大$/ })).toHaveCount(15);
@@ -219,7 +221,7 @@ test("mobile gallery opens an image and restores keyboard focus on Escape", asyn
   const dialog = page.getByRole("dialog", { name: "キービジュアル" });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("img")).toBeVisible();
-  await expect(dialog.locator("[data-placeholder]")).toContainText("key-visual.png");
+  await expect.poll(() => dialog.getByRole("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();

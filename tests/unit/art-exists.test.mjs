@@ -5,7 +5,8 @@ import { artExists } from "../../app/art-exists.ts";
 test("artExists reports files under public/", () => {
   assert.equal(artExists("/next.svg"), true);
   assert.equal(artExists("/icon-missing.png"), false);
-  assert.equal(artExists("/art/key-visual.png"), false);
+  assert.equal(artExists("/art/key-visual.png"), true);
+  assert.equal(artExists("/art/no-such-image.png"), false);
 });
 
 test("artExists refuses paths that escape public/", () => {
