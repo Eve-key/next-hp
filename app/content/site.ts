@@ -19,19 +19,19 @@ export const release = {
 
 export const marquee = ["灯森村 夏祭り 七夜", "今宵、星見館の灯がともる", "夜の森に、入ってはいけない"] as const;
 
-export type Href = "/" | "/story/" | "/starmap/" | "/characters/" | "/gallery/" | "/special/";
+export type Href = "/" | "/story/" | "/starmap/" | "/characters/" | "/gallery/";
 
 export const news = [
   { date: "12.05", tag: "サイト", tone: "star", title: "公式サイトを公開しました。", href: "/" },
   { date: "12.05", tag: "星図", tone: "firefly", title: "森の七つの場所を紹介する「星図」ページを公開しました。", href: "/starmap/" },
-  { date: "[MM.DD]", tag: "特典", tone: "lantern", title: "店舗特典の絵柄を公開しました。", href: "/special/" },
-  { date: "[MM.DD]", tag: "体験版", tone: "mist", title: "体験版の配信日が決まりました。", href: "/special/" },
+  { date: "12.05", tag: "登場人物", tone: "lantern", title: "4人のヒロインの立ち絵を公開しました。", href: "/characters/" },
+  { date: "[MM.DD]", tag: "お知らせ", tone: "mist", title: "OPムービーの公開日が決まりました。", href: "/gallery/" },
 ] as const satisfies readonly { date: string; tag: string; tone: "star" | "firefly" | "lantern" | "mist"; title: string; href: Href }[];
 
 export const banners = [
-  { title: "体験版", text: "一夜目から三夜目まで遊べます", image: "/art/cg/cg-01.png", href: "/special/" },
-  { title: "店舗特典", text: "描き下ろしの絵柄を公開中", image: "/art/cg/cg-05.png", href: "/special/" },
-  { title: "壁紙ダウンロード", text: "森の七つの場所をPCとスマホ用に", image: "/art/place/7-hoshimikan.png", href: "/special/" },
+  { title: "星図", text: "鳥居から星見館まで、森の七つの場所", image: "/art/place/7-hoshimikan.png", href: "/starmap/" },
+  { title: "登場人物", text: "制服と私服、4人のヒロイン", image: "/art/chara/shizuku-uniform.png", href: "/characters/" },
+  { title: "ギャラリー", text: "イベントCGと立ち絵を拡大して見る", image: "/art/cg/cg-05.png", href: "/gallery/" },
   { title: "OPムービー", text: "[公開日] 公開予定", image: null, href: "/gallery/" },
 ] as const satisfies readonly { title: string; text: string; image: `/art/${string}` | null; href: Href }[];
 
@@ -82,35 +82,3 @@ export const artwork: readonly Artwork[] = [
     kind: "portrait" as const,
   }))),
 ];
-
-export const wallpapers = [
-  { title: "キービジュアル", image: "/art/key-visual.png" },
-  { title: "月見の池", image: "/art/place/4-tsukimi.png" },
-  { title: "星見館のドーム", image: "/art/place/7-hoshimikan.png" },
-] as const;
-export const wallpaperSizes = ["PC 1920×1080", "PC 2560×1440", "スマホ 1170×2532"] as const;
-
-export const products = [
-  { edition: "初回限定版", price: "[限定版の価格]", image: "/art/package-limited.png", featured: true,
-    items: ["本編ディスク", "星見館 星座早見盤（灯森村の夏の空）", "サウンドトラック", "[その他の同梱物]"] },
-  { edition: "通常版", price: "[通常版の価格]", image: "/art/package-regular.png", featured: false,
-    items: ["本編ディスク", "[ダウンロード版の有無]"] },
-] as const;
-
-export const shopBonuses = [
-  { shop: "[店舗名 A]", item: "B2タペストリー（雫）", image: "/art/shop-a.png" },
-  { shop: "[店舗名 B]", item: "アクリルスタンド（織歌）", image: "/art/shop-b.png" },
-  { shop: "[店舗名 C]", item: "星座ポストカード（ノア）", image: "/art/shop-c.png" },
-  { shop: "[店舗名 D]", item: "描き下ろし色紙（ミア）", image: "/art/shop-d.png" },
-] as const;
-
-export const specRows = [
-  ["タイトル", siteTitle],
-  ["ジャンル", "夏の夜の森と星の恋愛アドベンチャー"],
-  ["発売日", "[発売日]"],
-  ["対応機種", "[対応機種・動作環境]"],
-  ["原画", "[原画担当]"],
-  ["シナリオ", "[シナリオ担当]"],
-  ["音楽", "[音楽担当]"],
-  ["レーティング", "全年齢"],
-] as const;

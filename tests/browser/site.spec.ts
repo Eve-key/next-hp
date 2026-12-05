@@ -6,7 +6,7 @@ test("TOP shows the title, placeholders and site menu", async ({ page }) => {
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("星降る森の七夜");
   const nav = page.getByRole("navigation", { name: "サイト内メニュー" });
-  await expect(nav.getByRole("link")).toHaveCount(6);
+  await expect(nav.getByRole("link")).toHaveCount(5);
   await expect(nav.getByRole("link", { name: /トップ/ })).toHaveAttribute("aria-current", "page");
   await expect(page.locator("[data-placeholder]", { hasText: "key-visual.png" })).toHaveCount(1);
   const broken = await page.locator("img").evaluateAll((images) =>
@@ -185,13 +185,12 @@ test("unknown heroine returns 404", async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
-test("special lists products and spec, and fits a phone", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("special/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("製品・特典");
-  await expect(page.getByRole("row", { name: /ジャンル/ }).getByRole("cell")).toHaveText("夏の夜の森と星の恋愛アドベンチャー");
-  await expect(page.getByRole("row", { name: /レーティング/ }).getByRole("cell")).toHaveText("全年齢");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+test("the products page is gone and nothing links to it", async ({ page }) => {
+  const response = await page.goto("special/");
+  expect(response?.status()).toBe(404);
+  await page.addInitScript(() => sessionStorage.setItem("entrance-seen", "1"));
+  await page.goto("./");
+  await expect(page.locator('a[href*="special"]')).toHaveCount(0);
 });
 
 test("missing pages show the forest 404 with a way home", async ({ page }) => {

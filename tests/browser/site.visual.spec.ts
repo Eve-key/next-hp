@@ -7,7 +7,6 @@ const routes = [
   ["characters", "characters/"],
   ["profile", "characters/shizuku/"],
   ["gallery", "gallery/"],
-  ["special", "special/"],
 ];
 
 for (const viewport of [

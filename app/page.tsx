@@ -98,8 +98,8 @@ export default function Home() {
                 <span>{release.platform}</span>
               </p>
               <div className={styles.actions}>
-                <Link href="/special/" className={styles.primary}>予約特典を見る</Link>
-                <Link href="/special/" className={styles.ghost}>体験版</Link>
+                <Link href="/story/" className={styles.primary}>ものがたりを読む</Link>
+                <Link href="/characters/" className={styles.ghost}>登場人物を見る</Link>
               </div>
             </div>
           </div>
@@ -163,7 +163,7 @@ export default function Home() {
               <li key={banner.title}>
                 <Link href={banner.href} className={styles.banner}>
                   {banner.image
-                    ? <ArtFrame src={banner.image} alt="" ratio="3 / 2" sizes="120px" className={styles.bannerArt} />
+                    ? <ArtFrame src={banner.image} alt="" ratio="3 / 2" sizes="120px" top={banner.image.includes("/chara/")} className={styles.bannerArt} />
                     : <span className={styles.bannerPlay} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M10 8.5l5 3.5-5 3.5z" /></svg></span>}
                   <span className={styles.bannerText}>
                     <strong>{banner.title}</strong>

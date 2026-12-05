@@ -10,7 +10,6 @@ const links = [
   { href: "/starmap/", ja: "星図", en: "STAR MAP" },
   { href: "/characters/", ja: "登場人物", en: "CHARACTER" },
   { href: "/gallery/", ja: "ギャラリー", en: "GALLERY" },
-  { href: "/special/", ja: "製品・特典", en: "SPECIAL" },
 ] as const satisfies readonly { href: Href; ja: string; en: string }[];
 
 function StarMark() {
