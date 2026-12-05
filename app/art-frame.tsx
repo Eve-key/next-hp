@@ -37,7 +37,12 @@ export default function ArtFrame({
     );
   }
   return (
-    <figure className={`${shape} ${styles.placeholder}`} style={{ aspectRatio: ratio }} data-placeholder role="img" aria-label={alt}>
+    <figure
+      className={`${shape} ${styles.placeholder}`}
+      style={{ aspectRatio: ratio }}
+      data-placeholder
+      {...(alt ? { role: "img", "aria-label": alt } : { "aria-hidden": true })}
+    >
       <figcaption>
         <span className={styles.file}>{src.replace(/^\/art\//, "")}</span>
         {label && <span className={styles.label}>{label}</span>}

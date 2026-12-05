@@ -18,6 +18,7 @@
   background-color: var(--night-2);
   background-image: repeating-linear-gradient(135deg, rgb(232 200 114 / 7%) 0 1px, transparent 1px 12px);
   border: 1.5px dashed rgb(232 200 114 / 70%);
+  container-type: inline-size;
 
   figcaption {
     display: flex;
@@ -40,4 +41,9 @@
   color: var(--mist);
   font-size: .78rem;
   line-height: 1.6;
+}
+
+/* アイコンや表情の小さな枠では、ファイル名を出さず破線の枠だけにする */
+@container (max-width: 120px) {
+  .placeholder figcaption { display: none; }
 }

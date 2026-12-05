@@ -1,12 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-const profiles = [
-  ["cocoa", "ココア"],
-  ["chino", "チノ"],
-  ["rize", "リゼ"],
-  ["chiya", "千夜"],
-  ["sharo", "シャロ"],
-];
 
 test("TOP shows the title, placeholders and site menu", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("entrance-seen", "1"));
@@ -96,24 +89,70 @@ test("star map fits a phone and every star is reachable by Tab", async ({ page }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-for (const [id, name] of profiles) {
-  test(`${name} can be opened directly and has a loaded portrait`, async ({ page }) => {
+const heroines = [
+  ["shizuku", "六連 雫"],
+  ["orika", "琴吹 織歌"],
+  ["noa", "天川 ノア"],
+  ["hikari", "鷲宮 光"],
+];
+
+for (const [id, name] of heroines) {
+  test(`heroine page for ${name} opens directly`, async ({ page }) => {
     const response = await page.goto(`characters/${id}/`);
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
-    await expect(page.getByRole("img", { name })).toHaveJSProperty("complete", true);
-    await expect.poll(() => page.getByRole("img", { name }).evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-    await page.getByRole("link", { name: "登場人物一覧" }).click();
-    await expect(page.getByRole("link", { name, exact: false })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "ヒロインを選ぶ" }).getByRole("link", { name: name.split(" ")[1], exact: true })).toHaveAttribute("aria-current", "page");
   });
 }
 
-test("character navigation wraps and invalid characters return 404", async ({ page }) => {
-  await page.goto("characters/cocoa/");
-  await page.getByRole("link", { name: /前の人物.*シャロ/ }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("シャロ");
-  await page.getByRole("link", { name: /次の人物.*ココア/ }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ココア");
+test("heroine index links to each page and neighbors wrap", async ({ page }) => {
+  await page.goto("characters/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("登場人物");
+  await page.getByRole("link", { name: /六連 雫/ }).first().click();
+  await expect(page).toHaveURL(/\/characters\/shizuku\/$/);
+  await page.getByRole("link", { name: /前のヒロイン.*鷲宮 光/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("鷲宮 光");
+  await page.getByRole("link", { name: /次のヒロイン.*六連 雫/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("六連 雫");
+});
+
+test("outfit switch hides expressions and brings them back", async ({ page }) => {
+  await page.goto("characters/shizuku/");
+  const faces = page.getByRole("group", { name: "表情を選ぶ" });
+  await expect(faces.getByRole("button")).toHaveCount(4);
+  await page.getByRole("button", { name: "私服" }).click();
+  await expect(page.getByRole("button", { name: "私服" })).toHaveAttribute("aria-pressed", "true");
+  await expect(faces).toHaveCount(0);
+  await page.getByRole("button", { name: "浴衣" }).click();
+  await expect(faces.getByRole("button")).toHaveCount(4);
+  await faces.getByRole("button", { name: "照れ" }).click();
+  await expect(faces.getByRole("button", { name: "照れ" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("dialogue restarts with the new heroine after quick switches", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("characters/shizuku/");
+  const picker = page.getByRole("navigation", { name: "ヒロインを選ぶ" });
+  await picker.getByRole("link", { name: "織歌", exact: true }).click();
+  await picker.getByRole("link", { name: "ノア", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("天川 ノア");
+  const typed = page.locator("[data-typed]");
+  await expect(typed).toHaveText(/^今夜は晴れ/);
+  await expect(typed).not.toHaveText(/提灯|あの星/);
+  await page.getByRole("button", { name: "全文を表示" }).click();
+  await expect(typed).toHaveText("今夜は晴れ。シーイング良好。……つまり、星がよく見えるってこと。");
+  await page.getByRole("button", { name: "次の台詞" }).click();
+  await expect(typed).not.toHaveText(/今夜は晴れ/);
+});
+
+test("dialogue under reduced motion shows the full line at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("characters/hikari/");
+  await expect(page.locator("[data-typed]")).toHaveText("遅い！ 蛍、もう出てきちゃってるよ！");
+  await expect(page.getByRole("button", { name: "次の台詞" })).toBeVisible();
+});
+
+test("unknown heroine returns 404", async ({ page }) => {
   const response = await page.goto("characters/unknown/");
   expect(response?.status()).toBe(404);
 });
@@ -132,15 +171,6 @@ test("mobile gallery opens an image and restores keyboard focus on Escape", asyn
   await expect(trigger).toBeFocused();
   const overflowing = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   expect(overflowing).toBe(false);
-});
-
-test("character picker changes the portrait and keeps the selected character in the URL", async ({ page }) => {
-  await page.goto("characters/");
-  const picker = page.getByRole("navigation", { name: "登場人物を選ぶ" });
-  await picker.getByRole("link", { name: "チノ", exact: true }).click();
-  await expect(page).toHaveURL(/\/characters\/chino\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("チノ");
-  await expect(picker.getByRole("link", { name: "チノ", exact: true })).toHaveAttribute("aria-current", "page");
 });
 
 test("scene filter and arrow keys let visitors browse without closing the gallery", async ({ page }) => {
