@@ -18,6 +18,7 @@ export default function ArtFrame({
   sizes = "100vw",
   priority = false,
   round = false,
+  top = false,
   className,
 }: {
   src: `/${string}`;
@@ -27,9 +28,11 @@ export default function ArtFrame({
   sizes?: string;
   priority?: boolean;
   round?: boolean;
+  /** 立ち絵を丸いアイコンに使うときなど、上（顔）寄せで切り抜く */
+  top?: boolean;
   className?: string;
 }) {
-  const shape = `${styles.frame} ${round ? styles.round : ""} ${className ?? ""}`;
+  const shape = `${styles.frame} ${round ? styles.round : ""} ${top ? styles.top : ""} ${className ?? ""}`;
   if (artExists(src)) {
     return (
       <figure className={shape} style={{ aspectRatio: ratio }}>

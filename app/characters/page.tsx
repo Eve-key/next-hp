@@ -17,13 +17,13 @@ export default function Characters() {
         <header className={styles.indexHead}>
           <p lang="en">CHARACTER</p>
           <h1>登場人物</h1>
-          <p className={styles.intro}>夏の星にちなむ4人。名前を選ぶと、浴衣と私服の立ち絵、プロフィール、台詞が見られます。</p>
+          <p className={styles.intro}>夏の星にちなむ4人。名前を選ぶと、制服と私服の立ち絵、プロフィール、台詞が見られます。</p>
         </header>
         <ul className={styles.roster}>
           {heroines.map((heroine) => (
             <li key={heroine.id}>
               <Link href={`/characters/${heroine.id}/`} className={styles.rosterCard}>
-                <ArtFrame src={standImage(heroine.id, "yukata")} alt="" ratio="2 / 3" sizes="(max-width: 760px) 50vw, 300px" />
+                <ArtFrame src={standImage(heroine.id, "uniform")} alt="" ratio="2 / 3" sizes="(max-width: 760px) 50vw, 300px" />
                 <span className={styles.rosterStar}>{heroine.star}</span>
                 <span className={styles.rosterName}>{heroine.name}</span>
                 <span className={styles.rosterRole}>{heroine.role}</span>

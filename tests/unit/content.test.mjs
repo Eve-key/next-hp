@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { heroines, findHeroine, heroineNeighbors, standImage, faceImage } from "../../app/content/heroines.ts";
+import { heroines, findHeroine, heroineNeighbors, standImage, outfitLabels } from "../../app/content/heroines.ts";
 import { places, nightLabel } from "../../app/content/places.ts";
 import { artwork, scenes } from "../../app/content/site.ts";
 
@@ -21,8 +21,9 @@ test("neighbors wrap at both ends", () => {
 });
 
 test("image paths follow the prompt sheet", () => {
-  assert.equal(standImage("noa", "yukata"), "/art/chara/noa-yukata.png");
-  assert.equal(faceImage("orika", 3), "/art/chara/orika-face-3.png");
+  assert.equal(standImage("noa", "uniform"), "/art/chara/noa-uniform.png");
+  assert.equal(standImage("orika", "casual"), "/art/chara/orika-casual.png");
+  assert.deepEqual(outfitLabels, { uniform: "制服", casual: "私服" });
   assert.deepEqual(places.map((p) => p.image), [
     "/art/place/1-torii.png", "/art/place/2-hotaru.png", "/art/place/3-sando.png", "/art/place/4-tsukimi.png",
     "/art/place/5-tsuribashi.png", "/art/place/6-hokora.png", "/art/place/7-hoshimikan.png",

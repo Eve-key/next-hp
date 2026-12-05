@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import ArtFrame from "./art-frame";
 import Entrance from "./entrance/entrance";
-import { faceImage, heroines } from "./content/heroines";
+import { heroines, standImage } from "./content/heroines";
 import { banners, catchCopy, intro, keyVisual, marquee, news, release } from "./content/site";
 import SiteFrame from "./site-frame";
 import styles from "./page.module.scss";
@@ -80,7 +80,7 @@ export default function Home() {
               src={keyVisual.image}
               alt={keyVisual.alt}
               ratio="3 / 2"
-              label="キービジュアル 1536×1024：森の丘と星見館のドーム、浴衣の4人"
+              label="キービジュアル 1536×1024：森の丘と星見館のドーム、制服の4人"
               sizes="(max-width: 900px) 100vw, 860px"
               priority
               className={styles.keyVisual}
@@ -147,7 +147,7 @@ export default function Home() {
             {heroines.map((heroine) => (
               <li key={heroine.id}>
                 <Link href={`/characters/${heroine.id}/`} className={styles.castCard}>
-                  <ArtFrame src={faceImage(heroine.id, 1)} alt="" ratio="1 / 1" round sizes="240px" />
+                  <ArtFrame src={standImage(heroine.id, "uniform")} alt="" ratio="1 / 1" round top sizes="240px" />
                   <span className={styles.castStar}>{heroine.star}</span>
                   <span className={styles.castName}>{heroine.name}</span>
                   <span className={styles.castRole}>{heroine.role}</span>

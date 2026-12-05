@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ArtFrame from "../art-frame";
-import { faceImage, faceLabels, heroineNeighbors, standImage, type Heroine } from "../content/heroines";
+import { heroineNeighbors, standImage, type Heroine } from "../content/heroines";
 import MessageWindow from "./message-window";
 import OutfitSwitcher from "./outfit-switcher";
 import HeroinePicker from "./picker";
@@ -10,12 +10,9 @@ export default function HeroineShowcase({ heroine }: { heroine: Heroine }) {
   const neighbors = heroineNeighbors(heroine.id);
   const standSizes = "(max-width: 900px) 100vw, 520px";
   const stands = {
-    yukata: <ArtFrame src={standImage(heroine.id, "yukata")} alt={`浴衣姿の${heroine.name}`} ratio="2 / 3" label="立ち絵（浴衣）1024×1536" sizes={standSizes} priority />,
+    uniform: <ArtFrame src={standImage(heroine.id, "uniform")} alt={`制服姿の${heroine.name}`} ratio="2 / 3" label="立ち絵（制服）1024×1536" sizes={standSizes} priority />,
     casual: <ArtFrame src={standImage(heroine.id, "casual")} alt={`私服姿の${heroine.name}`} ratio="2 / 3" label="立ち絵（私服）1024×1536" sizes={standSizes} />,
   };
-  const faces = faceLabels.map((label, index) => (
-    <ArtFrame key={label} src={faceImage(heroine.id, (index + 1) as 1 | 2 | 3 | 4)} alt="" ratio="1 / 1" sizes="96px" />
-  ));
 
   return (
     <div className={styles.page}>
@@ -27,7 +24,7 @@ export default function HeroineShowcase({ heroine }: { heroine: Heroine }) {
         <HeroinePicker activeId={heroine.id} />
       </div>
 
-      <OutfitSwitcher stands={stands} faces={faces} badge={heroine.star}>
+      <OutfitSwitcher stands={stands} badge={heroine.star}>
         <div className={styles.nameBlock}>
           <p className={styles.catch}>{heroine.catch}</p>
           <h1>{heroine.name}</h1>

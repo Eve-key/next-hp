@@ -140,17 +140,16 @@ test("heroine index links to each page and neighbors wrap", async ({ page }) => 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("六連 雫");
 });
 
-test("outfit switch hides expressions and brings them back", async ({ page }) => {
+test("outfit switch toggles uniform and casual without expressions", async ({ page }) => {
   await page.goto("characters/shizuku/");
-  const faces = page.getByRole("group", { name: "表情を選ぶ" });
-  await expect(faces.getByRole("button")).toHaveCount(4);
-  await page.getByRole("button", { name: "私服" }).click();
-  await expect(page.getByRole("button", { name: "私服" })).toHaveAttribute("aria-pressed", "true");
-  await expect(faces).toHaveCount(0);
-  await page.getByRole("button", { name: "浴衣" }).click();
-  await expect(faces.getByRole("button")).toHaveCount(4);
-  await faces.getByRole("button", { name: "照れ" }).click();
-  await expect(faces.getByRole("button", { name: "照れ" })).toHaveAttribute("aria-pressed", "true");
+  const outfits = page.getByRole("group", { name: "衣装を選ぶ" });
+  await expect(outfits.getByRole("button")).toHaveText(["制服", "私服"]);
+  await expect(outfits.getByRole("button", { name: "制服" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("img", { name: "制服姿の六連 雫" })).toContainText("chara/shizuku-uniform.png");
+  await outfits.getByRole("button", { name: "私服" }).click();
+  await expect(outfits.getByRole("button", { name: "私服" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("img", { name: "私服姿の六連 雫" })).toContainText("chara/shizuku-casual.png");
+  await expect(page.getByRole("group", { name: "表情を選ぶ" })).toHaveCount(0);
 });
 
 test("dialogue restarts with the new heroine after quick switches", async ({ page }) => {
@@ -227,7 +226,7 @@ test("mobile gallery opens an image and restores keyboard focus on Escape", asyn
 test("scene filter and arrow keys let visitors browse without closing the gallery", async ({ page }) => {
   await page.goto("gallery/");
   await page.getByRole("button", { name: "CG", exact: true }).click();
-  await expect(page.getByRole("button", { name: "雫（浴衣）を拡大" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "雫（制服）を拡大" })).toHaveCount(0);
   await page.getByRole("button", { name: "ドームの下の少女を拡大" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toHaveAccessibleName("ドームの下の少女");
@@ -248,7 +247,7 @@ test("favorites survive a reload, narrow the gallery and keep focus when the las
   await page.goto("gallery/");
   const zoomButtons = page.getByRole("button", { name: /を拡大$/ });
   const saveScene = page.getByRole("button", { name: "ドームの下の少女をお気に入りに保存" });
-  const savePortrait = page.getByRole("button", { name: "織歌（浴衣）をお気に入りに保存" });
+  const savePortrait = page.getByRole("button", { name: "織歌（制服）をお気に入りに保存" });
   const favoritesFilter = page.getByRole("button", { name: "お気に入り", exact: true });
 
   await expect(saveScene).toHaveAttribute("aria-pressed", "false");
@@ -266,13 +265,13 @@ test("favorites survive a reload, narrow the gallery and keep focus when the las
   await expect(favoritesFilter).toHaveAttribute("aria-pressed", "true");
   await expect(zoomButtons).toHaveCount(2);
   await expect(zoomButtons.nth(0)).toHaveAccessibleName("ドームの下の少女を拡大");
-  await expect(zoomButtons.nth(1)).toHaveAccessibleName("織歌（浴衣）を拡大");
+  await expect(zoomButtons.nth(1)).toHaveAccessibleName("織歌（制服）を拡大");
 
   // 拡大中の左右キーはお気に入りの中だけを巡る
   await zoomButtons.nth(0).click();
   const dialog = page.getByRole("dialog");
   await page.keyboard.press("ArrowRight");
-  await expect(dialog).toHaveAccessibleName("織歌（浴衣）");
+  await expect(dialog).toHaveAccessibleName("織歌（制服）");
   await page.keyboard.press("ArrowRight");
   await expect(dialog).toHaveAccessibleName("ドームの下の少女");
   await page.keyboard.press("Escape");
@@ -318,7 +317,7 @@ test("gallery still works when saved favorites are corrupt or storage is unavail
 
 test("an open favorite follows its image when another tab changes the saved list", async ({ page, context }) => {
   await page.goto("gallery/");
-  for (const title of ["ドームの下の少女", "織歌（浴衣）"]) {
+  for (const title of ["ドームの下の少女", "織歌（制服）"]) {
     await page.getByRole("button", { name: `${title}をお気に入りに保存` }).click();
   }
   const other = await context.newPage();
@@ -326,18 +325,18 @@ test("an open favorite follows its image when another tab changes the saved list
 
   const favoritesFilter = page.getByRole("button", { name: "お気に入り", exact: true });
   await favoritesFilter.click();
-  await page.getByRole("button", { name: "織歌（浴衣）を拡大" }).click();
+  await page.getByRole("button", { name: "織歌（制服）を拡大" }).click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog).toHaveAccessibleName("織歌（浴衣）");
+  await expect(dialog).toHaveAccessibleName("織歌（制服）");
   await expect(dialog.getByText("2 / 2")).toBeVisible();
 
   // 手前の絵だけが別タブで外れても、同じ絵と正しい番号のまま
   await other.getByRole("button", { name: "ドームの下の少女をお気に入りに保存" }).click();
-  await expect(dialog).toHaveAccessibleName("織歌（浴衣）");
+  await expect(dialog).toHaveAccessibleName("織歌（制服）");
   await expect(dialog.getByText("1 / 1")).toBeVisible();
 
   // 開いている絵そのものが外れたら閉じ、残っている操作へフォーカスを戻す
-  await other.getByRole("button", { name: "織歌（浴衣）をお気に入りに保存" }).click();
+  await other.getByRole("button", { name: "織歌（制服）をお気に入りに保存" }).click();
   await expect.poll(() => page.locator("dialog").evaluate((element: HTMLDialogElement) => element.open)).toBe(false);
   await expect(favoritesFilter).toBeFocused();
   await expect(page.getByText("まだお気に入りはありません", { exact: false })).toBeVisible();
@@ -345,7 +344,7 @@ test("an open favorite follows its image when another tab changes the saved list
 
 test("Escape falls back to the selected filter when the opening button was removed in another tab", async ({ page, context }) => {
   await page.goto("gallery/");
-  for (const title of ["ドームの下の少女", "織歌（浴衣）"]) {
+  for (const title of ["ドームの下の少女", "織歌（制服）"]) {
     await page.getByRole("button", { name: `${title}をお気に入りに保存` }).click();
   }
   const other = await context.newPage();
@@ -356,10 +355,10 @@ test("Escape falls back to the selected filter when the opening button was remov
   await page.getByRole("button", { name: "ドームの下の少女を拡大" }).click();
   const dialog = page.getByRole("dialog");
   await page.keyboard.press("ArrowRight");
-  await expect(dialog).toHaveAccessibleName("織歌（浴衣）");
+  await expect(dialog).toHaveAccessibleName("織歌（制服）");
 
   await other.getByRole("button", { name: "ドームの下の少女をお気に入りに保存" }).click();
-  await expect(dialog).toHaveAccessibleName("織歌（浴衣）");
+  await expect(dialog).toHaveAccessibleName("織歌（制服）");
   await expect(dialog.getByText("1 / 1")).toBeVisible();
 
   // close 時点でフォーカスがダイアログ内に残る経路を狙う

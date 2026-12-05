@@ -116,17 +116,6 @@
   border-radius: 999px;
 }
 
-.faceInset {
-  position: absolute;
-  right: .9rem;
-  bottom: .9rem;
-  width: 28%;
-  max-width: 140px;
-  border: 1px solid var(--line-star);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
 .profile {
   flex: 1.25 1 420px;
   min-width: 0;
@@ -205,38 +194,6 @@
   }
 
   button[aria-pressed="true"] { color: var(--night); background: var(--star); }
-}
-
-.faces {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem;
-
-  button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: .25rem;
-    padding: 0;
-    font-size: .75rem;
-    background: transparent;
-    border: 0;
-    transition: transform .2s ease;
-
-    &:hover { transform: translateY(-3px); }
-  }
-
-  button[aria-pressed="true"] .faceThumb {
-    outline: 2px solid var(--star);
-    outline-offset: 1px;
-  }
-}
-
-.faceThumb {
-  display: block;
-  width: 76px;
-  border-radius: 8px;
-  overflow: hidden;
 }
 
 /* ===== メッセージウィンドウ ===== */

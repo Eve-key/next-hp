@@ -1,4 +1,4 @@
-import { heroines, outfitLabels, standImage, type Outfit } from "./heroines.ts";
+import { heroines, outfitLabels, outfits, standImage } from "./heroines.ts";
 
 export const siteTitle = "星降る森の七夜";
 export const siteTitleEn = "SEVEN NIGHTS IN THE STARLIT FOREST";
@@ -69,10 +69,8 @@ const cgs: readonly Artwork[] = [
 ];
 
 export const keyVisual: Artwork = {
-  image: "/art/key-visual.png", title: "キービジュアル", alt: "森の丘と星見館のドーム、浴衣姿の4人", kind: "key",
+  image: "/art/key-visual.png", title: "キービジュアル", alt: "森の丘と星見館のドーム、制服姿の4人", kind: "key",
 };
-
-const outfits: readonly Outfit[] = ["yukata", "casual"];
 
 export const artwork: readonly Artwork[] = [
   ...cgs,

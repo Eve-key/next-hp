@@ -7,7 +7,7 @@ import styles from "./gallery.module.scss";
 
 export const metadata: Metadata = {
   title: "ギャラリー",
-  description: "イベントCG、キービジュアル、4人の浴衣と私服の立ち絵。",
+  description: "イベントCG、キービジュアル、4人の制服と私服の立ち絵。",
 };
 
 export default function GalleryPage() {

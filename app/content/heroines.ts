@@ -55,11 +55,10 @@ export const heroines = [
 
 export type Heroine = (typeof heroines)[number];
 export type HeroineId = Heroine["id"];
-export type Outfit = "yukata" | "casual";
-export type Face = 1 | 2 | 3 | 4;
+export type Outfit = "uniform" | "casual";
 
-export const faceLabels = ["通常", "笑顔", "照れ", "驚き"] as const;
-export const outfitLabels = { yukata: "浴衣", casual: "私服" } as const satisfies Record<Outfit, string>;
+export const outfits = ["uniform", "casual"] as const satisfies readonly Outfit[];
+export const outfitLabels = { uniform: "制服", casual: "私服" } as const satisfies Record<Outfit, string>;
 
 export function findHeroine(id: string): Heroine | undefined {
   return heroines.find((heroine) => heroine.id === id);
@@ -74,8 +73,4 @@ export function heroineNeighbors(id: string) {
 
 export function standImage(id: HeroineId, outfit: Outfit): `/art/chara/${string}.png` {
   return `/art/chara/${id}-${outfit}.png`;
-}
-
-export function faceImage(id: HeroineId, face: Face): `/art/chara/${string}.png` {
-  return `/art/chara/${id}-face-${face}.png`;
 }
