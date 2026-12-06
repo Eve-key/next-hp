@@ -1,0 +1,230 @@
+@use "../night" as *;
+
+.page {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-block: 3.5rem 6rem;
+}
+
+.title {
+  @include page-title;
+  /* 背景の粒子（z-index: -1）を見出しの後ろに置く */
+  position: relative;
+  isolation: isolate;
+}
+
+/* ===== 見出しの背後の星と蛍（3D・装飾のみ）。一覧の上にはかからない ===== */
+.titleAmbient {
+  position: absolute;
+  z-index: -1;
+  inset: -2.5rem -1rem -1rem;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 80% 90% at 30% 50%, #000 40%, transparent);
+}
+
+.intro {
+  max-width: 34em;
+  margin: .5rem 0 0;
+  color: var(--moon-soft) !important;
+  font: 400 .95rem / 1.9 var(--gothic) !important;
+  letter-spacing: .02em !important;
+}
+
+/* ===== 絞り込み ===== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+
+  button {
+    min-height: 44px;
+    padding: 0 1.1rem;
+    color: var(--star);
+    font-size: .88rem;
+    font-weight: 700;
+    background: transparent;
+    border: 1px solid var(--star);
+    border-radius: 999px;
+    transition: background-color .2s, color .2s;
+  }
+
+  button[aria-pressed="true"] { color: var(--night); background: var(--star); }
+}
+
+.galleryEmpty {
+  margin: 0;
+  padding: 1.5rem;
+  color: var(--moon-soft);
+  background: var(--night-2);
+  border: 1px dashed var(--line-star);
+  border-radius: 10px;
+}
+
+/* ===== 一覧 ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { display: flex; flex-direction: column; gap: .5rem; }
+}
+
+.galleryButton {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  transition: transform .25s ease;
+
+  &:hover { transform: translateY(-4px); }
+  &:hover .galleryLabel { color: var(--star); }
+}
+
+.galleryArt {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--night-2);
+  transition: box-shadow .25s ease;
+
+  img { object-fit: cover; }
+}
+
+.galleryButton:is(:hover, :focus-visible) .galleryArt { box-shadow: 0 0 22px -6px rgb(232 200 114 / 60%); }
+
+li[data-kind="portrait"] .galleryArt img { object-fit: contain; }
+
+.galleryArt > .thumbPlaceholder { position: absolute; inset: 0; }
+
+.galleryZoom {
+  position: absolute;
+  right: .6rem;
+  bottom: .6rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--night);
+  background: var(--star);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity .24s ease;
+}
+
+.galleryButton:is(:hover, :focus-visible) .galleryZoom { opacity: 1; }
+
+@media (hover: none) {
+  .galleryZoom { opacity: 1; }
+}
+
+.galleryLabel {
+  font: 700 .9rem / 1.5 var(--mincho);
+  letter-spacing: .04em;
+}
+
+.favoriteButton {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: 0 .9rem;
+  color: var(--mist);
+  font-size: .78rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  &[aria-pressed="true"] { color: var(--star); border-color: var(--star); }
+}
+
+.favoriteText { letter-spacing: .06em; }
+
+/* ===== ライトボックス ===== */
+.lightbox {
+  width: min(1100px, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  color: var(--moon);
+  background: var(--night);
+  border: 1px solid var(--line-star);
+  border-radius: 12px;
+
+  &::backdrop { background: rgb(5 10 22 / 92%); }
+
+  &[open] { animation: rise .3s cubic-bezier(.2, .7, .2, 1) both; }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .6rem .6rem .6rem 1.25rem;
+    font: 700 1rem / 1.4 var(--mincho);
+    letter-spacing: .1em;
+    border-bottom: 1px solid var(--line);
+  }
+
+  button {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    font-size: 1.1rem;
+    background: transparent;
+    border: 1px solid rgb(242 238 224 / 40%);
+    border-radius: 50%;
+  }
+}
+
+.lightboxArt {
+  position: relative;
+  height: min(68dvh, 620px);
+  background: var(--night-deep);
+
+  img { object-fit: contain; }
+}
+
+.lightboxArt > .lightboxPlaceholder {
+  position: absolute;
+  inset: 1rem;
+}
+
+.lightboxNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .6rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.lightboxCount {
+  color: var(--star);
+  font: 700 1rem / 1 var(--mincho);
+  font-variant-numeric: tabular-nums;
+
+  small { color: var(--mist); }
+}
+
+@media (max-width: 760px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .75rem; }
+  .lightboxArt { height: min(58dvh, 430px); }
+}

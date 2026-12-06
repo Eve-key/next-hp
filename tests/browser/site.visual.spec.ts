@@ -1,10 +1,11 @@
-﻿import { expect, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 const routes = [
   ["top", "./"],
   ["story", "story/"],
+  ["starmap", "starmap/"],
   ["characters", "characters/"],
-  ["profile", "characters/cocoa/"],
+  ["profile", "characters/shizuku/"],
   ["gallery", "gallery/"],
 ];
 
@@ -14,6 +15,8 @@ for (const viewport of [
 ]) {
   for (const [name, href] of routes) {
     test(`${name} · ${viewport.name}`, async ({ page }) => {
+      // 入口の演出は E2E で確かめるので、見た目の比較では出さない
+      await page.addInitScript(() => sessionStorage.setItem("entrance-seen", "1"));
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       const response = await page.goto(href);
       expect(response?.status()).toBe(200);

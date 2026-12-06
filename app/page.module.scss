@@ -1,434 +1,342 @@
-@use "./motion";
-@use "./ui";
+@use "night" as *;
 
-/* ───────── 第一画面 ─────────
-   キービジュアルの下端を紙地へ溶かし、その中へ題字を立ち上げる。
-   囲みも帯も置かないので、絵と文字がひとつの絵面に見える。 */
-
+/* ===== HERO：縦書きタイトルとキービジュアル、星・流れ星・蛍・提灯 ===== */
 .hero {
   position: relative;
-  padding-bottom: clamp(2.6rem, 6vw, 5rem);
-  background:
-    radial-gradient(120% 68% at 50% 0%, #fdeaee 0%, #fdf3ec 42%, var(--paper) 78%);
   overflow: hidden;
+  background: var(--night);
 }
 
-.heroStage {
-  position: relative;
-  width: min(100%, 1540px);
-  margin-inline: auto;
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
-.heroArt {
-  position: relative;
-  aspect-ratio: 1.5;
-  /* 下端を紙へ溶かす。消えるのは石畳と裾だけで、顔や制服には文字がかからない */
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 99%);
+.twinkle { animation: twinkle 3.4s ease-in-out infinite; }
+.shoot { animation: shoot 9s linear infinite; }
 
-  img {
-    object-fit: cover;
-    /* 上を詰めすぎると頭が切れるので、顔の高さを基準に寄せる */
-    object-position: center 9%;
-  }
-}
-
-.petals {
+.fireflies {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  display: none;
 
-  span {
-    position: absolute;
-    top: 0;
-    left: var(--left);
-    width: .55rem;
-    height: .7rem;
-    background: #f7c6cf;
-    border-radius: 60% 0 60% 0;
-    opacity: 0;
-  }
+  span { @include firefly-dot; }
 }
 
-.heroCopy {
+/* 3D の星空が描けたら、平面版の星・流れ星・蛍を隠す（文字や画像はそのまま上に重なる） */
+.stage { z-index: 0; }
+
+.hero:has(canvas[data-three-ready]) {
+  .sky,
+  .fireflies { display: none; }
+}
+
+.heroInner {
+  @include container;
   position: relative;
-  z-index: 1;
-  display: grid;
-  justify-items: center;
-  gap: .55rem;
-  width: min(100% - var(--gutter) * 2, 46rem);
-  margin-inline: auto;
-  margin-top: clamp(-3.4rem, -4vw, -2rem);
-  text-align: center;
-}
-
-/* 絵から題字へ下りてくる一本の罫線 */
-.heroThread {
-  display: block;
-  width: 1px;
-  height: clamp(1.5rem, 3.2vw, 2.4rem);
-  margin-bottom: .35rem;
-  background: linear-gradient(to bottom, transparent, var(--rose));
-  transform-origin: top;
-}
-
-.heroLabel {
-  /* 第一画面の桜がかった地の上でも 4.5:1 を保つ、題字より一段弱い茶 */
-  @include ui.label(#8a5b4c);
-  font-size: clamp(.58rem, 1.5vw, var(--t-label));
-}
-
-.heroCopy h1 {
-  @include ui.display(var(--t-display));
-  margin: .2rem 0 0;
-  line-height: 1.08;
-  letter-spacing: -.02em;
-
-  span { display: inline-block; white-space: nowrap; }
-  span:last-child { color: var(--rose-deep); }
-}
-
-.heroTagline {
-  margin: .35rem 0 0;
-  font: 600 var(--t-lead) / 1.7 var(--mincho);
-  letter-spacing: .12em;
-}
-
-.heroLead {
-  max-width: 26em;
-  margin: 0;
-  color: var(--ink-soft);
-  font: 400 var(--t-small) / 2 var(--mincho);
-  letter-spacing: .06em;
-}
-
-.heroActions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: .7rem;
-  margin-top: 1.1rem;
+  align-items: flex-start;
+  gap: 2.25rem 3rem;
+  padding-block: 3rem 4rem;
 }
 
-.primary { @include ui.primary-action; }
-.ghost { @include ui.ghost-action; }
+.titleBlock {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
 
-.heroNotice {
-  margin: .9rem 0 0;
-  color: var(--ink-faint);
-  font-size: .68rem;
+.title {
+  margin: 0;
+  writing-mode: vertical-rl;
+  font: 800 var(--t-display) / 1.1 var(--mincho);
+  letter-spacing: .14em;
+  animation: rise 1.4s cubic-bezier(.2, .7, .2, 1) both;
+
+  span { display: inline-block; }
+}
+
+.titleAccent { color: var(--star); }
+
+.catchBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-top: .5rem;
+}
+
+.catch {
+  margin: 0;
+  writing-mode: vertical-rl;
+  font: 600 1.12rem / 2 var(--hand);
   letter-spacing: .1em;
+
+  span { display: block; }
 }
 
-/* ───────── コンセプト ───────── */
-
-.concept {
-  padding-block: var(--section);
-  background-color: var(--paper-sunk);
-  border-block: 1px solid var(--line);
-  @include ui.timber(.05);
+.lantern {
+  margin-left: .5rem;
+  transform-origin: 50% 0;
+  animation: sway 4.5s ease-in-out infinite;
 }
 
-.conceptInner {
-  @include ui.container(1100px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: clamp(1.4rem, 5vw, 4.5rem);
-  align-items: start;
+.lanternGlow { animation: flicker 2.2s ease-in-out infinite; }
+
+.keyVisual {
+  flex: 1 1 560px;
+  min-width: 0;
 }
 
-.conceptHead {
-  display: grid;
-  gap: .7rem;
+.treeline {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 70px;
+  fill: var(--forest);
+}
 
-  p { @include ui.label; }
+.release {
+  position: relative; /* 3D キャンバスより手前に重ねる */
+  background: var(--night-2);
+}
+
+.releaseInner {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1.4rem;
+}
+
+.releaseText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem 1.25rem;
+  margin: 0;
+
+  strong {
+    font: 800 clamp(1.35rem, 2.4vw, 1.9rem) / 1.3 var(--mincho);
+    letter-spacing: .08em;
+  }
+
+  span { color: var(--mist); font-size: .9rem; }
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.primary { @include primary-action; }
+.ghost { @include ghost-action; }
+
+/* ===== 流れる帯 ===== */
+.marquee {
+  overflow: hidden;
+  padding-block: .75rem;
+  color: var(--star);
+  background: var(--night-deep);
+  border-block: 1px solid rgb(232 200 114 / 20%);
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: 4rem;
+  width: max-content;
+  font: 700 1.05rem / 1.4 var(--mincho);
+  letter-spacing: .14em;
+  white-space: nowrap;
+  animation: marquee 46s linear infinite;
+}
+
+/* ===== 導入 ===== */
+.intro {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem 4rem;
+  padding-block: 5.5rem 2.5rem;
 
   h2 {
-    @include ui.display(var(--t-h1));
-    span { display: inline-block; white-space: nowrap; }
+    @include mincho(clamp(1.6rem, 3vw, 2.4rem));
+    flex: 1 1 340px;
+    line-height: 1.6;
+    letter-spacing: .08em;
+
+    span { display: block; }
   }
 }
 
-.conceptBody {
-  display: grid;
-  gap: 1.3rem;
-  max-width: var(--measure);
-  padding-top: .45rem;
+.introBody {
+  flex: 1.4 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
 
-  p { @include ui.body-copy; }
-  p:first-child { font-size: var(--t-lead); line-height: 2.1; }
-}
-
-/* ───────── 節見出しの共通形 ───────── */
-
-.sectionHead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: .4rem 1.5rem;
-  margin-bottom: clamp(1.5rem, 3.4vw, 3rem);
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-
-  p[lang="en"] { @include ui.label; grid-column: 1; }
-
-  h2 {
-    @include ui.display(var(--t-h2));
-    grid-column: 1;
-    span { display: inline-block; white-space: nowrap; }
-  }
-  .more { grid-column: 2; grid-row: 2; }
+  p { margin: 0; max-width: var(--measure); font-size: 1rem; line-height: 2.1; }
 }
 
 .more {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: .6rem;
-  padding-bottom: .25rem;
-  border-bottom: 1px solid #c3a18f;
-  color: var(--rose-deep);
-  font-size: var(--t-small);
+  gap: .5rem;
+  min-height: 44px;
+  color: var(--star);
   font-weight: 700;
-  letter-spacing: .1em;
-  white-space: nowrap;
-
-  &:hover { border-color: var(--rose); color: var(--rose); }
 }
 
-/* ───────── 登場人物 ───────── */
-
-.castSection { padding-block: var(--section); }
-.castInner { @include ui.container; }
-
-.cast {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(.7rem, 1.6vw, 1.45rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  /* 一段ごとに高さをずらし、横一列の単調さを崩す */
-  li:nth-child(even) { margin-top: clamp(.9rem, 2.4vw, 2.4rem); }
-
-  a { display: grid; gap: .65rem; }
-}
-
-.castArt {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: var(--tint);
-  box-shadow: 0 0 0 1px var(--line);
-
-  img { object-fit: cover; }
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: .3rem;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-}
-
-.cast a:is(:hover, :focus-visible) .castArt::after { transform: scaleX(1); }
-
-.castName {
-  display: grid;
-  gap: .12rem;
-  text-align: center;
-
-  strong {
-    font: 700 clamp(1.1rem, 2.1vw, 1.6rem) / 1.3 var(--mincho);
-    color: var(--accent);
-  }
-
-  span {
-    font: 600 .62rem / 1.4 var(--gothic);
-    letter-spacing: .18em;
-    color: var(--ink-faint);
-  }
-
-  em {
-    font: 400 .68rem / 1.6 var(--mincho);
-    font-style: normal;
-    color: var(--ink-soft);
-  }
-}
-
-/* ───────── 場面 ───────── */
-
-.sceneSection {
-  padding-block: var(--section);
-  background-color: var(--paper-sunk);
-  border-block: 1px solid var(--line);
-}
-
-.sceneInner { @include ui.container; }
-
-.scenes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.2rem, 3vw, 2.8rem);
-}
-
-.scene a {
-  display: grid;
-  gap: 1rem;
-}
-
-.sceneArt {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  background: #efe0cf;
-  @include ui.braced(.55rem, 1.05rem, #fff6e6cc);
-
-  img { object-fit: cover; }
-}
-
-.sceneCopy {
-  display: grid;
-  gap: .45rem;
-  padding-inline: .15rem;
-}
-
-.sceneNumber {
+/* ===== NEWS ===== */
+.news {
+  @include container;
   display: flex;
-  align-items: baseline;
-  gap: .7rem;
-  margin: 0;
+  flex-wrap: wrap;
+  gap: 1.5rem 4rem;
+  padding-block: 2.5rem;
 
-  b {
-    font: 700 1.5rem / 1 var(--mincho);
-    color: var(--rose);
+  ul {
+    flex: 999 1 480px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
   }
-
-  span { @include ui.label(var(--ink-faint)); font-size: .6rem; }
-}
-
-.sceneCopy h3 {
-  margin: 0;
-  font: 700 var(--t-h3) / 1.4 var(--mincho);
-}
-
-.sceneTeaser {
-  margin: 0;
-  color: var(--ink-soft);
-  font: 400 var(--t-small) / 1.95 var(--mincho);
-}
-
-.scene a:hover h3 { color: var(--rose); }
-
-/* ───────── ギャラリーへの帯 ───────── */
-
-.gallerySection { padding-block: var(--section) 0; }
-.galleryInner { @include ui.container; }
-
-.strip {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(.4rem, 1.2vw, 1rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 
   li {
-    position: relative;
-    aspect-ratio: 1;
-    overflow: hidden;
-    background: #efe0cf;
-    box-shadow: 0 0 0 1px var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem 1.5rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  img { object-fit: cover; object-position: center 32%; }
-}
-
-/* ───────── 動き ───────── */
-
-@media (prefers-reduced-motion: no-preference) {
-  @include motion.rise-keyframes;
-  @include motion.reveal-keyframes;
-  @include motion.draw-keyframes;
-  @include motion.petal-keyframes;
-
-  /* 幕が上がり、罫線が下り、題字が立つ — 読む順に合わせた導入 */
-  .heroArt img { animation: art-reveal 900ms motion.$ease-soft both; }
-  .heroThread { animation: draw-down 520ms motion.$ease-out 420ms both; }
-  .heroLabel { animation: rise-in 520ms motion.$ease-out 560ms both; }
-  .heroCopy h1 { animation: rise-in 620ms motion.$ease-out 680ms both; }
-  .heroTagline { animation: rise-in 560ms motion.$ease-out 820ms both; }
-  .heroLead { animation: rise-in 560ms motion.$ease-out 900ms both; }
-  .primary { animation: rise-in 560ms motion.$ease-out 980ms both; }
-  .ghost { animation: rise-in 560ms motion.$ease-out 1040ms both; }
-  .heroNotice { animation: rise-in 560ms motion.$ease-out 1100ms both; }
-
-  /* 導入のあいだだけ舞わせる一回限りの演出。
-     最後の一片でも 1.5s の待ち + 3.4s の落下で、開始から5秒以内に収まる。 */
-  .petals {
-    display: block;
-    span { animation: petal-drift calc(2.9s + var(--order) * .1s) linear calc(var(--order) * .3s) 1 both; }
+  time {
+    min-width: 110px;
+    color: var(--star);
+    font: 700 1.05rem / 1.4 var(--mincho);
+    font-variant-numeric: tabular-nums;
   }
 
-  .castArt::after { transition: transform 300ms motion.$ease-out; }
-  .castArt img,
-  .strip img { transition: transform 420ms motion.$ease-out; }
-  .cast a:is(:hover, :focus-visible) .castArt img { transform: scale(1.045); }
-  .sceneArt img { transition: transform 520ms motion.$ease-out; }
-  .scene a:is(:hover, :focus-visible) .sceneArt img { transform: scale(1.035); }
-  .sceneCopy h3,
-  .more,
-  .primary,
-  .ghost { transition: color 220ms, background-color 220ms, border-color 220ms; }
+  li > a { flex: 1 1 260px; font-size: .95rem; }
 }
 
-/* ───────── 画面幅 ───────── */
+.newsHead {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
 
-@media (min-width: 761px) {
-  .heroArt { aspect-ratio: 2; }
-  .heroCopy { margin-top: clamp(-7rem, -6vw, -3.5rem); }
+  h2 { @include mincho(1.6rem); }
+  span { @include label; letter-spacing: .3em; }
 }
 
-@media (min-width: 1200px) {
-  .heroArt { aspect-ratio: 2.35; }
+.tag {
+  padding: .1rem .6rem;
+  border-radius: 3px;
+  color: var(--night);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  background: var(--star);
+
+  &[data-tone="firefly"] { background: var(--firefly); }
+  &[data-tone="lantern"] { background: var(--lantern); }
+  &[data-tone="mist"] { background: var(--mist); }
 }
 
-@media (max-width: 900px) {
-  .conceptInner { grid-template-columns: minmax(0, 1fr); }
-  .scenes { grid-template-columns: minmax(0, 1fr); }
-  .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* ===== 登場人物 ===== */
+.cast {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 3.5rem 2.5rem;
 }
 
-@media (max-width: 760px) {
-  .hero { padding-bottom: 2.4rem; }
-  .heroArt { mask-image: linear-gradient(to bottom, #000 76%, transparent 99%); }
-  .heroCopy { margin-top: -2rem; gap: .4rem; }
-  .heroActions { width: 100%; flex-direction: column; align-items: stretch; }
-  .primary, .ghost { justify-content: center; }
+.castHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
 
-  .sectionHead {
-    grid-template-columns: minmax(0, 1fr);
-    .more { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .6rem; }
+  h2 { @include section-title; font-size: 1.6rem; }
+}
+
+.castList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.castCard {
+  @include lift;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  text-align: center;
+
+  figure { margin-bottom: .5rem; }
+}
+
+.castStar { color: var(--star); font-size: .75rem; letter-spacing: .1em; }
+.castName { font: 800 1.3rem / 1.4 var(--mincho); letter-spacing: .1em; }
+.castRole { color: var(--mist); font-size: .82rem; }
+
+/* ===== バナー ===== */
+.banners {
+  @include container;
+  padding-block: 2.5rem 6rem;
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
+}
 
-  .cast {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    li:nth-child(even) { margin-top: 0; }
+.banner {
+  @include panel;
+  @include lift;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.1rem;
+}
 
-    /* 5人目は一行を使って横組みに */
-    li:last-child {
-      grid-column: 1 / -1;
+.bannerArt { flex: 0 0 120px; }
 
-      a {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-        align-items: center;
-        gap: 1rem;
-      }
+.bannerPlay {
+  display: flex;
+  flex: 0 0 120px;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  color: var(--star);
+  background: var(--night-3);
+  border: 1px dashed rgb(232 200 114 / 50%);
+  border-radius: 6px;
+}
 
-      .castName { text-align: left; }
-    }
-  }
+.bannerText {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  min-width: 0;
+
+  strong { font: 800 1.2rem / 1.4 var(--mincho); letter-spacing: .06em; }
+  span { color: var(--mist); font-size: .82rem; }
 }

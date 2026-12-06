@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>入口 | 星降る森の七夜</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho+B1:wght@700;800&amp;display=swap">
+<style>
+/* 星見館のドーム：暗い天井に星を一つずつ灯し、七つ星の線がつながったら森へ入る */
+body{margin:0;background:#0d1630;color:#f2eee0;font-family:"Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#f2eee0}a:hover{color:#e8c872}
+.min{font-family:"Shippori Mincho B1","Noto Serif JP",serif}
+a:focus-visible,button:focus-visible{outline:2px solid #e8c872;outline-offset:4px}
+button{font-family:inherit;cursor:pointer}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:.9}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 4px rgba(232,200,114,.4))}50%{filter:drop-shadow(0 0 14px rgba(232,200,114,.85))}}
+@keyframes beam{0%,100%{opacity:.10}50%{opacity:.2}}
+.bg-star{animation:twinkle 4s ease-in-out infinite}
+.st{opacity:.16;transition:opacity .5s ease}
+.lit .st{opacity:1}
+.ln{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.8s 1.6s cubic-bezier(.6,0,.3,1)}
+.lit .ln{stroke-dashoffset:0}
+.lit .seven{animation:glow 3s 3.4s ease-in-out infinite}
+.beam{opacity:0;transition:opacity .8s}
+.lit .beam{opacity:1;animation:beam 3s 1s ease-in-out infinite}
+.ttl{transition:opacity 1.2s 3.2s ease,letter-spacing 1.6s 3.2s ease,text-shadow 1.2s 3.2s ease;opacity:.55;letter-spacing:.12em}
+.lit .ttl{opacity:1;letter-spacing:.2em;text-shadow:0 0 24px rgba(232,200,114,.45)}
+.after{animation:rise .8s 4.2s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .ln{stroke-dashoffset:0}
+}
+</style>
+</helmet>
+
+<main class="{{ litClass }}" style="position: relative; min-height: 100vh; overflow: hidden; display: flex; flex-direction: column; background: #0d1630">
+
+  <!-- 上部 -->
+  <header style="position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 18px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto">
+    <p style="margin: 0; font-size: 12px; letter-spacing: .3em; color: #a9b3c8">灯森村 星見館</p>
+    <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(242,238,224,.4); text-decoration: none; font-size: 13px">スキップしてTOPへ
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </a>
+  </header>
+
+  <!-- ドーム -->
+  <div style="position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding-block: 8px 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px))">
+    <svg role="img" aria-label="星見館のドームに投影された七つ星" viewBox="0 0 800 420" style="width: min(860px, 100%); height: auto; overflow: visible">
+      <!-- ドームの輪郭 -->
+      <path d="M40 400 A360 360 0 0 1 760 400" fill="#101c3b" stroke="rgba(232,200,114,.35)" stroke-width="1.5"></path>
+      <path d="M100 400 A300 300 0 0 1 700 400" fill="none" stroke="rgba(242,238,224,.06)" stroke-width="1"></path>
+      <path d="M180 400 A220 220 0 0 1 620 400" fill="none" stroke="rgba(242,238,224,.05)" stroke-width="1"></path>
+      <!-- 投影の光 -->
+      <path class="beam" d="M400 420 L250 120 L560 110 Z" fill="#e8c872"></path>
+      <!-- 背景の小さな星 -->
+      <g fill="#f2eee0">
+        <circle class="st" style="transition-delay: .1s" cx="160" cy="320" r="1.4"></circle>
+        <circle class="st" style="transition-delay: .25s" cx="230" cy="210" r="1.2"></circle>
+        <circle class="st" style="transition-delay: .4s" cx="300" cy="300" r="1"></circle>
+        <circle class="st" style="transition-delay: .5s" cx="350" cy="150" r="1.3"></circle>
+        <circle class="st" style="transition-delay: .65s" cx="470" cy="90" r="1.1"></circle>
+        <circle class="st" style="transition-delay: .75s" cx="540" cy="280" r="1.4"></circle>
+        <circle class="st" style="transition-delay: .9s" cx="610" cy="200" r="1"></circle>
+        <circle class="st" style="transition-delay: 1s" cx="660" cy="330" r="1.2"></circle>
+        <circle class="st" style="transition-delay: 1.1s" cx="420" cy="250" r="1"></circle>
+        <circle class="st" style="transition-delay: 1.2s" cx="270" cy="120" r="1"></circle>
+        <circle class="st" style="transition-delay: 1.3s" cx="580" cy="130" r="1.1"></circle>
+      </g>
+      <!-- 七つ星と線 -->
+      <path class="ln" d="M268 262 L322 198 L392 176 L452 206 L506 162 L560 214 L524 270" fill="none" stroke="#e8c872" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"></path>
+      <g class="seven" fill="#e8c872">
+        <circle class="st" style="transition-delay: .3s" cx="268" cy="262" r="5"></circle>
+        <circle class="st" style="transition-delay: .55s" cx="322" cy="198" r="4"></circle>
+        <circle class="st" style="transition-delay: .8s" cx="392" cy="176" r="6"></circle>
+        <circle class="st" style="transition-delay: 1.05s" cx="452" cy="206" r="4.5"></circle>
+        <circle class="st" style="transition-delay: 1.3s" cx="506" cy="162" r="5.5"></circle>
+        <circle class="st" style="transition-delay: 1.55s" cx="560" cy="214" r="4"></circle>
+        <circle class="st" style="transition-delay: 1.8s" cx="524" cy="270" r="5"></circle>
+      </g>
+      <!-- 投影機 -->
+      <g transform="translate(400 392)">
+        <rect x="-6" y="-6" width="12" height="34" fill="#3a4466"></rect>
+        <ellipse cx="0" cy="-16" rx="26" ry="16" fill="#4a5578" stroke="#e8c872" stroke-width="1"></ellipse>
+        <g fill="#e8c872"><circle cx="-12" cy="-18" r="2"></circle><circle cx="0" cy="-24" r="2"></circle><circle cx="12" cy="-18" r="2"></circle><circle cx="-6" cy="-10" r="1.6"></circle><circle cx="8" cy="-10" r="1.6"></circle></g>
+      </g>
+    </svg>
+
+    <h1 class="min ttl" style="margin: 0; text-align: center; font-size: clamp(32px, 5vw, 60px); font-weight: 800; line-height: 1.3">星降る森の七夜</h1>
+
+    <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+        <button type="button" onClick="{{ light }}" style="min-height: 52px; padding: 0 36px; border-radius: 999px; border: 1px solid #e8c872; background: transparent; color: #e8c872; font-size: 16px; font-weight: 700; letter-spacing: .2em">星を灯す</button>
+        <p style="margin: 0; font-size: 13px; color: #a9b3c8">押すとドームに星が投影され、森の入口が開きます</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{ lit }}" hint-placeholder-val="{{ false }}">
+      <div class="after" style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+        <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 36px; border-radius: 999px; background: #e8c872; color: #0d1630; text-decoration: none; font-size: 16px; font-weight: 700; letter-spacing: .2em">森へ入る
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <p role="status" style="margin: 0; font-family: 'Klee One', cursive; font-size: 15px; color: #f2eee0">――七つの夜が、はじまる。</p>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- 森のシルエット -->
+  <svg aria-hidden="true" viewBox="0 0 1440 140" preserveAspectRatio="none" style="position: relative; z-index: 1; display: block; width: 100%; height: 110px">
+    <path d="M0 140 L0 70 L30 40 L55 72 L80 30 L110 66 L140 20 L170 62 L200 44 L230 80 L260 26 L295 70 L330 50 L360 84 L395 18 L430 64 L460 46 L495 78 L530 30 L565 70 L600 52 L640 86 L675 24 L710 66 L745 44 L780 80 L815 20 L850 64 L885 48 L920 82 L955 28 L990 70 L1025 50 L1060 84 L1095 22 L1130 66 L1165 46 L1200 80 L1235 30 L1270 70 L1305 52 L1340 84 L1375 26 L1410 64 L1440 48 L1440 140 Z" fill="#1c3a30"></path>
+    <path d="M0 140 L0 100 L40 80 L80 104 L120 76 L170 102 L220 82 L270 106 L320 84 L380 108 L440 86 L500 104 L560 80 L620 106 L680 88 L740 108 L800 82 L860 104 L920 86 L980 108 L1040 84 L1100 104 L1160 80 L1220 106 L1280 88 L1340 104 L1400 84 L1440 98 L1440 140 Z" fill="#12261f"></path>
+  </svg>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lit: false };
+  }
+  renderVals() {
+    var self = this;
+    var l = this.state.lit;
+    return {
+      idle: !l,
+      lit: l,
+      litClass: l ? 'lit' : '',
+      light: function () { self.setState({ lit: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

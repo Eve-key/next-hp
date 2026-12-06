@@ -1,61 +1,60 @@
-import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { assetPath } from "../asset-path";
-import { characterNeighbors, type Character } from "../characters";
-import styles from "../subpage.module.scss";
-import CharacterPicker from "./picker";
+import ArtFrame from "../art-frame";
+import AmbientBackdrop from "./ambient-backdrop";
+import { heroineNeighbors, standImage, type Heroine } from "../content/heroines";
+import MessageWindow from "./message-window";
+import OutfitSwitcher from "./outfit-switcher";
+import HeroinePicker from "./picker";
+import styles from "./characters.module.scss";
 
-export default function CharacterShowcase({ character }: { character: Character }) {
-  const neighbors = characterNeighbors(character.id);
+export default function HeroineShowcase({ heroine }: { heroine: Heroine }) {
+  const neighbors = heroineNeighbors(heroine.id);
+  const standSizes = "(max-width: 900px) 100vw, 520px";
+  const stands = {
+    uniform: <ArtFrame src={standImage(heroine.id, "uniform")} alt={`制服姿の${heroine.name}`} ratio="2 / 3" label="立ち絵（制服）1024×1536" sizes={standSizes} priority />,
+    casual: <ArtFrame src={standImage(heroine.id, "casual")} alt={`私服姿の${heroine.name}`} ratio="2 / 3" label="立ち絵（私服）1024×1536" sizes={standSizes} />,
+  };
 
   return (
-    <div
-      className={styles.profile}
-      style={{ "--accent": character.color, "--tint": character.paper } as CSSProperties}
-    >
-      <div className={styles.profileTop}>
-        <CharacterPicker activeId={character.id} variant="strip" />
+    <div className={styles.page}>
+      <AmbientBackdrop density="medium" className={styles.showcaseAmbient} />
+      <div className={styles.head}>
+        <div className={styles.title}>
+          <p lang="en">CHARACTER</p>
+          <p className={styles.titleJa}>登場人物</p>
+        </div>
+        <HeroinePicker activeId={heroine.id} />
       </div>
 
-      {/* 立ち絵の地色をそのまま面へ広げ、人物が画面を占める */}
-      <article className={styles.showcase}>
-        <div className={styles.showcaseInner}>
-          <span className={styles.watermark} aria-hidden="true" lang="en">{character.roman}</span>
-          <div className={styles.profileArt}>
-            <Image
-              src={assetPath(character.image)}
-              alt={character.name}
-              fill
-              fetchPriority="high"
-              sizes="(max-width: 900px) 92vw, 560px"
-            />
-          </div>
-          <div className={styles.profileCopy}>
-            <p className={styles.kicker}>{character.cafe}</p>
-            <h1 className={styles.profileName}>{character.name}</h1>
-            <p className={styles.fullName}>
-              {character.fullName}
-              <span lang="en">{character.roman}</span>
-            </p>
-            <blockquote>「{character.line}」</blockquote>
-            <p className={styles.description}>{character.description}</p>
-          </div>
+      <OutfitSwitcher stands={stands} badge={heroine.star}>
+        <div className={styles.nameBlock}>
+          <p className={styles.catch}>{heroine.catch}</p>
+          <h1>{heroine.name}</h1>
+          <p className={styles.kana}>{heroine.kana}</p>
         </div>
-      </article>
+        <dl className={styles.facts}>
+          <div><dt>学年</dt><dd>{heroine.grade}</dd></div>
+          <div><dt>誕生日</dt><dd>{heroine.birthday}</dd></div>
+          <div><dt>身長</dt><dd>{heroine.height}</dd></div>
+          <div><dt>好きなもの</dt><dd>{heroine.likes}</dd></div>
+        </dl>
+        <p className={styles.description}>{heroine.description}</p>
+      </OutfitSwitcher>
+
+      <MessageWindow key={heroine.id} name={heroine.short} lines={heroine.lines} />
 
       {neighbors && (
-        <nav className={styles.profileNav} aria-label="前後の登場人物">
-          <Link href={`/characters/${neighbors.previous.id}/`} className={styles.navPrev}>
+        <nav className={styles.neighbors} aria-label="前後のヒロイン">
+          <Link href={`/characters/${neighbors.previous.id}/`}>
             <span aria-hidden="true">←</span>
-            <small>前の人物</small>
+            <small>前のヒロイン</small>
             <strong>{neighbors.previous.name}</strong>
           </Link>
-          <Link href="/characters/" className={styles.navIndex}>登場人物一覧</Link>
-          <Link href={`/characters/${neighbors.next.id}/`} className={styles.navNext}>
-            <span aria-hidden="true">→</span>
-            <small>次の人物</small>
+          <Link href="/characters/" className={styles.toIndex}>登場人物一覧</Link>
+          <Link href={`/characters/${neighbors.next.id}/`} className={styles.next}>
+            <small>次のヒロイン</small>
             <strong>{neighbors.next.name}</strong>
+            <span aria-hidden="true">→</span>
           </Link>
         </nav>
       )}

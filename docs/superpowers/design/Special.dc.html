@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>製品・特典 | 星降る森の七夜</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho+B1:wght@700;800&amp;display=swap">
+<style>
+/* SPECIAL：壁紙 → 製品（限定版・通常版）→ 店舗特典 → SPEC */
+body{margin:0;background:#0d1630;color:#f2eee0;font-family:"Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#f2eee0}a:hover{color:#e8c872}
+.min{font-family:"Shippori Mincho B1","Noto Serif JP",serif}
+.ph{background-color:#16213f;background-image:repeating-linear-gradient(135deg,rgba(232,200,114,.07) 0 1px,transparent 1px 12px)}
+a:focus-visible,button:focus-visible{outline:2px solid #e8c872;outline-offset:3px}
+.card{transition:transform .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 30px -10px rgba(232,200,114,.5)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="min-width: 0; overflow-x: hidden">
+<dc-import name="Nav" current="special" hint-size="100%,90px"></dc-import>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding-block: 56px 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 8px">
+  <p style="margin: 0; font-size: 11px; letter-spacing: .4em; color: #e8c872">SPECIAL</p>
+  <h1 class="min" style="margin: 0; font-size: clamp(38px, 5vw, 64px); font-weight: 800; letter-spacing: .2em">製品・特典</h1>
+</section>
+
+<!-- 壁紙 -->
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding-block: 32px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px">
+  <h2 class="min" style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: .14em">壁紙ダウンロード</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+    <sc-for list="{{ walls }}" as="w" hint-placeholder-count="3">
+      <article class="card" style="background: #16213f; border: 1px solid rgba(232,200,114,.25); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div class="ph" style="aspect-ratio: 3 / 2; max-width: 100%; border-radius: 6px; border: 1px dashed rgba(232,200,114,.6); box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="font-size: 12px; color: #e8c872">{{ w.file }}</span></div>
+        <h3 class="min" style="margin: 0; font-size: 17px; font-weight: 800; letter-spacing: .06em">{{ w.title }}</h3>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+          <li style="font-size: 12px; padding: 6px 10px; border: 1px solid rgba(242,238,224,.35); border-radius: 4px">PC 1920×1080</li>
+          <li style="font-size: 12px; padding: 6px 10px; border: 1px solid rgba(242,238,224,.35); border-radius: 4px">PC 2560×1440</li>
+          <li style="font-size: 12px; padding: 6px 10px; border: 1px solid rgba(242,238,224,.35); border-radius: 4px">スマホ 1170×2532</li>
+        </ul>
+        <p style="margin: 0; font-size: 12px; color: #a9b3c8">配布ファイルは公開準備中です</p>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<!-- 製品 -->
+<section style="background: #101c3b">
+  <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding-block: 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 24px">
+    <h2 class="min" style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: .14em">製品情報</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px">
+      <article style="display: flex; flex-wrap: wrap; gap: 20px; padding: 24px; border: 1px solid #e8c872; border-radius: 10px">
+        <div class="ph" style="flex: 0 0 160px; aspect-ratio: 3 / 4; max-width: 100%; border-radius: 6px; border: 1px dashed rgba(232,200,114,.6); box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="font-size: 11px; color: #e8c872; text-align: center">package-<br>limited.png</span></div>
+        <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+          <span style="align-self: flex-start; font-size: 12px; font-weight: 700; color: #0d1630; background: #e8c872; padding: 3px 10px; border-radius: 3px">初回限定版</span>
+          <p class="min" style="margin: 0; font-size: 24px; font-weight: 800">[限定版の価格]<span style="font-family: 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 700"> 税込</span></p>
+          <ul style="margin: 0; padding-left: 1.2em; font-size: 14px; line-height: 1.9">
+            <li>本編ディスク</li>
+            <li>星見館 星座早見盤（灯森村の夏の空）</li>
+            <li>サウンドトラック</li>
+            <li>[その他の同梱物]</li>
+          </ul>
+        </div>
+      </article>
+      <article style="display: flex; flex-wrap: wrap; gap: 20px; padding: 24px; border: 1px solid rgba(242,238,224,.35); border-radius: 10px">
+        <div class="ph" style="flex: 0 0 160px; aspect-ratio: 3 / 4; max-width: 100%; border-radius: 6px; border: 1px dashed rgba(232,200,114,.6); box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="font-size: 11px; color: #e8c872; text-align: center">package-<br>regular.png</span></div>
+        <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+          <span style="align-self: flex-start; font-size: 12px; font-weight: 700; color: #0d1630; background: #c9d0de; padding: 3px 10px; border-radius: 3px">通常版</span>
+          <p class="min" style="margin: 0; font-size: 24px; font-weight: 800">[通常版の価格]<span style="font-family: 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 700"> 税込</span></p>
+          <ul style="margin: 0; padding-left: 1.2em; font-size: 14px; line-height: 1.9">
+            <li>本編ディスク</li>
+            <li>[ダウンロード版の有無]</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 店舗特典 -->
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding-block: 64px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px">
+  <h2 class="min" style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: .14em">店舗特典</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px">
+    <sc-for list="{{ shops }}" as="s" hint-placeholder-count="4">
+      <article class="card" style="background: #16213f; border: 1px solid rgba(232,200,114,.25); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div class="ph" style="aspect-ratio: 1 / 1; max-width: 100%; border-radius: 6px; border: 1px dashed rgba(232,200,114,.6); box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="font-size: 12px; color: #e8c872">{{ s.file }}</span></div>
+        <p style="margin: 0; font-size: 12px; color: #a9b3c8">{{ s.shop }}</p>
+        <h3 class="min" style="margin: 0; font-size: 16px; font-weight: 800">{{ s.item }}</h3>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<!-- SPEC -->
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding-block: 32px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px">
+  <h2 class="min" style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: .14em">スペック <span style="font-family: 'Noto Sans JP', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: .3em; color: #e8c872; margin-left: 10px">SPEC</span></h2>
+  <div style="overflow-x: auto; border: 1px solid rgba(232,200,114,.4); border-radius: 10px">
+    <table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; line-height: 1.8">
+      <tbody>
+        <sc-for list="{{ spec }}" as="r" hint-placeholder-count="8">
+          <tr style="border-bottom: 1px solid rgba(242,238,224,.12)">
+            <th scope="row" style="width: 160px; text-align: left; font-weight: 500; background: #16213f; color: #e8c872; padding: 14px 20px; letter-spacing: .1em">{{ r.k }}</th>
+            <td style="padding: 14px 20px">{{ r.v }}</td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      walls: [
+        { title: 'キービジュアル', file: 'key-visual.png' },
+        { title: '月見の池', file: 'place/4-tsukimi.png' },
+        { title: '星見館のドーム', file: 'place/7-hoshimikan.png' }
+      ],
+      shops: [
+        { shop: '[店舗名 A]', item: 'B2タペストリー（雫）', file: 'shop-a.png' },
+        { shop: '[店舗名 B]', item: 'アクリルスタンド（織歌）', file: 'shop-b.png' },
+        { shop: '[店舗名 C]', item: '星座ポストカード（ノア）', file: 'shop-c.png' },
+        { shop: '[店舗名 D]', item: '描き下ろし色紙（光）', file: 'shop-d.png' }
+      ],
+      spec: [
+        { k: 'タイトル', v: '星降る森の七夜' },
+        { k: 'ジャンル', v: '夏の夜の森と星の恋愛アドベンチャー' },
+        { k: '発売日', v: '[発売日]' },
+        { k: '対応機種', v: '[対応機種・動作環境]' },
+        { k: '原画', v: '[原画担当]' },
+        { k: 'シナリオ', v: '[シナリオ担当]' },
+        { k: '音楽', v: '[音楽担当]' },
+        { k: 'レーティング', v: '全年齢' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

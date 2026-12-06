@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>登場人物 | 星降る森の七夜</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho+B1:wght@700;800&amp;display=swap">
+<style>
+/* CHARACTER：星のアイコンで選ぶ → 立ち絵とプロフィール → 夜色のメッセージウィンドウ */
+body{margin:0;background:#0d1630;color:#f2eee0;font-family:"Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#f2eee0}a:hover{color:#e8c872}
+.min{font-family:"Shippori Mincho B1","Noto Serif JP",serif}
+.hand{font-family:"Klee One",cursive}
+.ph{background-color:#16213f;background-image:repeating-linear-gradient(135deg,rgba(232,200,114,.07) 0 1px,transparent 1px 12px)}
+a:focus-visible,button:focus-visible{outline:2px solid #e8c872;outline-offset:3px}
+button{font-family:inherit;cursor:pointer}
+.pick{transition:transform .2s ease}
+.pick:hover{transform:translateY(-3px)}
+@keyframes inA{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes inB{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes artA{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+@keyframes artB{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}20%{opacity:.9}100%{transform:translate(12px,-120px);opacity:0}}
+.sw-0 .tx{animation:inA .6s cubic-bezier(.2,.7,.2,1) both}
+.sw-1 .tx{animation:inB .6s cubic-bezier(.2,.7,.2,1) both}
+.sw-0 .art{animation:artA .8s cubic-bezier(.2,.7,.2,1) both}
+.sw-1 .art{animation:artB .8s cubic-bezier(.2,.7,.2,1) both}
+.tx:nth-child(2){animation-delay:.06s!important}.tx:nth-child(3){animation-delay:.12s!important}.tx:nth-child(4){animation-delay:.18s!important}.tx:nth-child(5){animation-delay:.24s!important}
+.caret{animation:caret .9s steps(1) infinite}
+.mote{position:absolute;width:4px;height:4px;border-radius:50%;background:#e8c872;box-shadow:0 0 8px 2px rgba(232,200,114,.6);animation:drift 7s ease-in-out infinite;pointer-events:none}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="min-width: 0; overflow-x: hidden">
+<dc-import name="Nav" current="character" hint-size="100%,90px"></dc-import>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding-block: 56px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 36px">
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <p style="margin: 0; font-size: 11px; letter-spacing: .4em; color: #e8c872">CHARACTER</p>
+      <h1 class="min" style="margin: 0; font-size: clamp(38px, 5vw, 64px); font-weight: 800; letter-spacing: .2em">登場人物</h1>
+    </div>
+    <div role="tablist" aria-label="ヒロインを選ぶ" style="display: flex; flex-wrap: wrap; gap: 14px">
+      <sc-for list="{{ heroines }}" as="h" hint-placeholder-count="4">
+        <button type="button" role="tab" class="pick" aria-selected="{{ h.selected }}" onClick="{{ h.pick }}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #f2eee0; min-width: 72px">
+          <span class="ph" aria-hidden="true" style="width: 68px; height: 68px; border-radius: 50%; box-sizing: border-box; border: {{ h.ring }}; box-shadow: {{ h.glow }}"></span>
+          <span class="min" style="font-size: 14px; font-weight: 700; letter-spacing: .08em">{{ h.short }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div role="tabpanel" class="sw-{{ swapKey }}" style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: stretch">
+    <!-- 立ち絵 -->
+    <figure class="ph art" style="margin: 0; flex: 1 1 340px; max-width: 100%; aspect-ratio: 2 / 3; max-height: 760px; border: 1.5px dashed rgba(232,200,114,.7); box-sizing: border-box; border-radius: 10px; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: hidden">
+      <span class="mote" aria-hidden="true" style="left: 22%; bottom: 20%"></span>
+      <span class="mote" aria-hidden="true" style="left: 68%; bottom: 30%; animation-delay: -2.5s"></span>
+      <span class="mote" aria-hidden="true" style="left: 45%; bottom: 12%; animation-delay: -5s"></span>
+      <span aria-hidden="true" style="position: absolute; top: 16px; left: 16px; padding: 4px 12px; border: 1px solid rgba(232,200,114,.6); border-radius: 999px; font-size: 12px; color: #e8c872">{{ cur.star }}</span>
+      <figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 24px 12px; text-align: center">
+        <span style="font-size: 14px; color: #e8c872">{{ standFile }}</span>
+        <span style="font-size: 12px; color: #a9b3c8">{{ standNote }}</span>
+      </figcaption>
+    </figure>
+
+    <!-- プロフィール -->
+    <div style="flex: 1.25 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <div class="tx" style="display: flex; flex-direction: column; gap: 6px">
+        <p class="hand" style="margin: 0; font-size: 17px; color: #e8c872">{{ cur.catch }}</p>
+        <h2 class="min" style="margin: 0; font-size: clamp(40px, 4.6vw, 60px); font-weight: 800; letter-spacing: .14em; line-height: 1.2">{{ cur.name }}</h2>
+        <p style="margin: 0; font-size: 13px; letter-spacing: .2em; color: #a9b3c8">{{ cur.kana }}</p>
+      </div>
+
+      <dl class="tx" style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgba(232,200,114,.5)">
+        <div style="display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(242,238,224,.14)"><dt style="font-size: 12px; color: #a9b3c8; min-width: 4.5em">学年</dt><dd style="margin: 0; font-size: 14px">{{ cur.grade }}</dd></div>
+        <div style="display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(242,238,224,.14)"><dt style="font-size: 12px; color: #a9b3c8; min-width: 4.5em">誕生日</dt><dd style="margin: 0; font-size: 14px">{{ cur.birthday }}</dd></div>
+        <div style="display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(242,238,224,.14)"><dt style="font-size: 12px; color: #a9b3c8; min-width: 4.5em">身長</dt><dd style="margin: 0; font-size: 14px">{{ cur.height }}</dd></div>
+        <div style="display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(242,238,224,.14)"><dt style="font-size: 12px; color: #a9b3c8; min-width: 4.5em">好きなもの</dt><dd style="margin: 0; font-size: 14px">{{ cur.likes }}</dd></div>
+      </dl>
+
+      <p class="tx" style="margin: 0; font-size: 15px; line-height: 2; max-width: 36em; color: #dcd8cb">{{ cur.description }}</p>
+
+      <div class="tx" style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; letter-spacing: .1em; color: #a9b3c8">衣装</span>
+        <div role="group" aria-label="衣装を選ぶ" style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ outfits }}" as="o" hint-placeholder-count="2">
+            <button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}" style="min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 14px; font-weight: 700; letter-spacing: .08em; border: 1px solid #e8c872; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ showFaces }}" hint-placeholder-val="{{ true }}">
+        <div class="tx" style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 12px; letter-spacing: .1em; color: #a9b3c8">表情</span>
+          <div role="group" aria-label="表情を選ぶ" style="display: flex; flex-wrap: wrap; gap: 10px">
+            <sc-for list="{{ faces }}" as="f" hint-placeholder-count="4">
+              <button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" class="pick" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; color: #f2eee0">
+                <span class="ph" aria-hidden="true" style="width: 76px; height: 76px; border-radius: 8px; box-sizing: border-box; border: {{ f.ring }}"></span>
+                <span style="font-size: 12px">{{ f.label }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- メッセージウィンドウ -->
+  <div style="position: relative; margin-top: 14px; background: rgba(8,16,31,.92); color: #f2eee0; border-radius: 12px; border: 1px solid rgba(232,200,114,.7); box-shadow: 0 0 0 4px #0d1630, 0 0 0 5px rgba(232,200,114,.25); padding: 34px clamp(18px, 3vw, 36px) 18px; display: flex; flex-direction: column; gap: 14px">
+    <span class="min" style="position: absolute; top: -17px; left: 24px; padding: 5px 20px; background: #e8c872; color: #0d1630; border-radius: 4px; font-size: 15px; font-weight: 800; letter-spacing: .14em">{{ cur.short }}</span>
+    <p class="hand" style="margin: 0; min-height: 3.8em; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.9; letter-spacing: .04em">「{{ typed }}<span aria-hidden="true" style="color: transparent">{{ rest }}</span>」<sc-if value="{{ done }}" hint-placeholder-val="{{ true }}"><span class="caret" aria-hidden="true" style="color: #e8c872; margin-left: 6px; font-size: .8em">✦</span></sc-if></p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+      <span style="font-size: 12px; color: #a9b3c8">台詞 {{ lineNo }} / 3</span>
+      <button type="button" onClick="{{ next }}" style="min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid #e8c872; background: transparent; color: #e8c872; font-size: 14px; font-weight: 700">{{ nextLabel }}</button>
+    </div>
+  </div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { heroine: 0, outfit: 'yukata', face: 1, line: 0, shown: 0, swaps: 0 };
+    this.timer = null;
+    this.data = [
+      { id: 'shizuku', short: '雫', name: '六連 雫', kana: 'むつら しずく', star: '六連星（昴）',
+        catch: 'やっと来てくれた。……でも、どうしてだったか思い出せないの。', grade: '不明', birthday: '不明', height: '152cm', likes: '星を数えること、ラムネのびん',
+        description: '森の奥の星見館に、祭りの夜にだけ現れる少女。覚えているのは自分の名前だけで、どこから来たのかは本人にもわからない。白銀の髪は、星明かりの下でほのかに光る。主人公を見て、なつかしそうに微笑んだ。',
+        lines: ['ねえ、あの星の名前、知ってる？ わたし、知っていた気がするの。', '夜が明けるとね、ここから先には行けないの。', '七夜目が終わるまでに、約束を思い出して。'] },
+      { id: 'orika', short: '織歌', name: '琴吹 織歌', kana: 'ことぶき おりか', star: '織姫星 ベガ（こと座）',
+        catch: '夜の森は、星の国とつながっているのよ。', grade: '高校三年', birthday: '7月7日', height: '160cm', likes: '古い書物、組紐づくり、琴',
+        description: '灯森神社の巫女見習いで、祭りの灯籠守を務める家の娘。森と星にまつわる言い伝えに誰よりも詳しく、主人公に「夜の森に入ってはだめ」と忠告する。その言葉の裏に、昔なくした誰かの面影がある。',
+        lines: ['提灯の灯りから、決して離れないでくださいね。', '言い伝えでは、星に呼ばれた人は、星と一緒に帰ってしまうの。', '……あなたが帰ってこなかったら、わたし、困ります。'] },
+      { id: 'noa', short: 'ノア', name: '天川 ノア', kana: 'あまかわ のあ', star: '天の川・デネブ（はくちょう座）',
+        catch: '星は嘘をつかない。消えた理由が、どこかにあるはず。', grade: '高校二年（転校生）', birthday: '9月14日', height: '157cm', likes: '星座早見盤、観測ノート、炭酸水',
+        description: '春に都会から越してきた転校生で、ひとりだけの天文部員。神隠しの言い伝えを「科学で説明できる」と言って調べている。星見館が閉館した年の星図を持っていて、そこにはこの夏の空にない星が描かれている。',
+        lines: ['今夜は晴れ。シーイング良好。……つまり、星がよく見えるってこと。', 'この星図と今の空、ひとつだけ星が足りないの。', '説明できないことがあるの、ちょっとだけ悔しい。'] },
+      { id: 'hikari', short: '光', name: '鷲宮 光', kana: 'わしみや ひかり', star: '彦星 アルタイル（わし座）',
+        catch: '今年もちゃんと来たね！ 蛍の沢、行こ！', grade: '高校二年', birthday: '8月8日', height: '156cm', likes: '川遊び、虫取り、かき氷（いちご）',
+        description: '主人公が毎年夏だけ会う、村の幼なじみ。虫取りと川遊びの名人で、森の浅いところなら目をつぶっても歩ける。明るくまっすぐだが、主人公が夏の終わりに帰ってしまうことを、毎年少しだけ寂しく思っている。',
+        lines: ['遅い！ 蛍、もう出てきちゃってるよ！', 'ほら、手のひら。……ね、消えないでしょ、この子。', '来年も、ちゃんと来てくれるよね？'] }
+    ];
+  }
+  reduced() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+  stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+  type() {
+    var self = this;
+    this.stop();
+    var len = this.data[this.state.heroine].lines[this.state.line].length;
+    if (this.reduced()) { this.setState({ shown: len }); return; }
+    this.timer = setInterval(function () {
+      var s = self.state.shown + 1;
+      self.setState({ shown: s });
+      if (s >= len) { self.stop(); }
+    }, 60);
+  }
+  componentDidMount() { this.type(); }
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState && (prevState.heroine !== this.state.heroine || prevState.line !== this.state.line)) { this.type(); }
+  }
+  componentWillUnmount() { this.stop(); }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var cur = this.data[st.heroine];
+    var line = cur.lines[st.line];
+    var shown = Math.min(st.shown, line.length);
+    var done = shown >= line.length;
+    var faceLabels = ['通常', '笑顔', '照れ', '驚き'];
+    return {
+      swapKey: st.swaps % 2,
+      cur: cur,
+      heroines: this.data.map(function (h, i) {
+        var on = i === st.heroine;
+        return {
+          short: h.short, selected: on ? 'true' : 'false',
+          ring: on ? '2px solid #e8c872' : '1px dashed rgba(232,200,114,.5)',
+          glow: on ? '0 0 18px rgba(232,200,114,.55)' : 'none',
+          pick: function () {
+            if (i === self.state.heroine) { return; }
+            self.stop();
+            self.setState({ heroine: i, line: 0, shown: 0, face: 1, swaps: self.state.swaps + 1 });
+          }
+        };
+      }),
+      outfits: [['yukata', '浴衣'], ['casual', '私服']].map(function (o) {
+        var on = st.outfit === o[0];
+        return { label: o[1], pressed: on ? 'true' : 'false', bg: on ? '#e8c872' : 'transparent', fg: on ? '#0d1630' : '#e8c872',
+          pick: function () { self.setState({ outfit: o[0] }); } };
+      }),
+      showFaces: st.outfit === 'yukata',
+      faces: faceLabels.map(function (l, i) {
+        var on = st.face === i + 1;
+        return { label: l, pressed: on ? 'true' : 'false', ring: on ? '2px solid #e8c872' : '1px dashed rgba(232,200,114,.5)',
+          pick: function () { self.setState({ face: i + 1 }); } };
+      }),
+      standFile: 'chara/' + cur.id + '-' + st.outfit + '.png',
+      standNote: st.outfit === 'yukata'
+        ? '立ち絵（浴衣）1024×1536 ／ 表情：' + faceLabels[st.face - 1] + '（' + cur.id + '-face-' + st.face + '.png）'
+        : '立ち絵（私服）1024×1536',
+      typed: line.slice(0, shown),
+      rest: line.slice(shown),
+      done: done,
+      lineNo: st.line + 1,
+      nextLabel: done ? '次の台詞' : '全文を表示',
+      next: function () {
+        if (!done) { self.stop(); self.setState({ shown: line.length }); return; }
+        self.setState({ line: (st.line + 1) % cur.lines.length, shown: 0 });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
